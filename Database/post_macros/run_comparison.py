@@ -211,8 +211,14 @@ def create_comparison_table(
         scen_year1 = scen_years[0]
         scen_year2 = scen_years[1]
         # load scenario data from both runs
-        run1_values = value_func(run1.scenarios[scen_year1]["path"])
-        run2_values = value_func(run2.scenarios[scen_year2]["path"])
+        try:
+            run1_values = value_func(run1.scenarios[scen_year1]["path"])
+        except KeyError:
+            run1_values = [None]*len(labels)
+        try:
+            run2_values = value_func(run2.scenarios[scen_year2]["path"])
+        except KeyError:
+            run2_values = [None]*len(labels)            
         # get percent and absolute difference
         prct_diff, abs_diff = compare_values(run1_values, run2_values)
 
@@ -221,10 +227,13 @@ def create_comparison_table(
         #
 
         # display the match year
-        if run1.scenarios[scen_year1]["year"] == run2.scenarios[scen_year2]["year"]:
-            year_label = run1.scenarios[scen_year1]["year"]
-        else:
-            year_label = f"{run1.scenarios[scen_year1]["year"]}/{run2.scenarios[scen_year2]["year"]}"
+        try:
+            if run1.scenarios[scen_year1]["year"] == run2.scenarios[scen_year2]["year"]:
+                year_label = run1.scenarios[scen_year1]["year"]
+            else:
+                year_label = f"{run1.scenarios[scen_year1]["year"]}/{run2.scenarios[scen_year2]["year"]}"
+        except KeyError:
+            year_label = scen_year1
         cell = ws.cell(row=1, column=2+(5*scen_i))
         cell.value = year_label
         cell.alignment = align_h_center
@@ -360,10 +369,13 @@ def add_charts(
             for split_i in range(len(stat_rows)):
                 # add scenario year label
                 cell = ws.cell(row = start_row+2+row_i, column = start_column)
-                if run1.scenarios[scen_year1]["year"] == run2.scenarios[scen_year2]["year"]:
-                    year = run1.scenarios[scen_year1]['year']
-                else:
-                    year = f"{run1.scenarios[scen_year1]['year']}/{run2.scenarios[scen_year2]['year']}"
+                try:
+                    if run1.scenarios[scen_year1]["year"] == run2.scenarios[scen_year2]["year"]:
+                        year = run1.scenarios[scen_year1]['year']
+                    else:
+                        year = f"{run1.scenarios[scen_year1]['year']}/{run2.scenarios[scen_year2]['year']}"
+                except KeyError:
+                    year = scen_year1
                 cell.value = f"{year} {split_labels[split_i]}"
                 cell.alignment = align_h_left
 
@@ -770,6 +782,77 @@ add_charts(
 
 ####################################################################################################################################################
 #
+# transit geo statistics sheet
+#
+####################################################################################################################################################
+
+ws = wb.create_sheet("transit geo")
+ws.freeze_panes = 'B3'
+
+# define labels and aethetics
+transit_geo_labels = []
+transit_geo_label_fills = []
+transit_geo_label_fonts = []
+transit_geo_label_alignments = []
+# vmt statistics have a consistent pattern for each geography so add data in loop through geogs
+geogs = pd.read_csv(os.path.join(run1.scenarios[comparison_years[0][0]]["path"], "report", "transit_by_geo.csv"))["geo"].unique().tolist()
+fills = [light_blue_fill, light_yellow_fill, light_green_fill, light_red_fill, light_gray_fill, light_purple_fill]
+fill_i = 0
+for geog in geogs:
+    # add the geography name
+    transit_geo_labels.append(geog)
+    # add the road types for each geogrphy
+    transit_geo_labels.extend(["Origins", "Destinations"])
+    # loop through the fills defined in the list above
+    transit_geo_label_fills.extend([fills[fill_i]]*3)
+    fill_i += 1
+    if fill_i == len(fills):
+        fill_i = 0
+    # use the category font for the geography name, normal font for the road types
+    transit_geo_label_fonts.append(category_font)
+    transit_geo_label_fonts.extend([normal_font]*2)
+    transit_geo_label_alignments.append(align_h_center)
+    transit_geo_label_alignments.extend([align_h_left]*2)
+transit_geo_number_formats = ["#,##0"]*len(transit_geo_labels)
+# transit_geo_prct_diff_thresholds = [0.002]*len(transit_geo_labels)
+
+# function that takes the database folder of a scenario and returns a list of all of the vmt statistic values with appropriate spacing
+def transit_geo_value_func(database_folder):
+    df = pd.read_csv(os.path.join(database_folder, "report", "transit_by_geo.csv"))
+    # convert strings to numbers if needed
+    df["trips"] = df["trips"].apply(str2num)
+    trips = df["trips"].tolist()
+
+    # add spacing row for each geography label
+    values = []
+    i = 0
+    for trip in trips:
+        if i == 0:
+            values.append("")
+        values.append(trip)
+        i += 1
+        if i == 2:
+            i = 0
+
+    return values
+
+# call the comparison table helper function to create the VMT statistics table
+create_comparison_table(
+    ws = ws, 
+    labels = transit_geo_labels, 
+    value_func = transit_geo_value_func, 
+    run1 = run1,
+    run2 = run2,
+    comparison_years = comparison_years,
+    label_fills = transit_geo_label_fills,
+    label_fonts = transit_geo_label_fonts,
+    label_alignments = transit_geo_label_alignments,
+    number_formats = transit_geo_number_formats#,
+    # prct_diff_thresholds = transit_geo_prct_diff_thresholds
+)
+
+####################################################################################################################################################
+#
 # save finished workbook
 #
 ####################################################################################################################################################
@@ -777,4 +860,4 @@ add_charts(
 # remove "Sheet" created by default
 wb.remove(wb.worksheets[0])
 # save
-wb.save(f"{output_dir}test_comparison_{run1.name}_to_{run2.name}.xlsx")
+wb.save(f"{output_dir}results_comparison_{run1.name}_to_{run2.name}.xlsx")

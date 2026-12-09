@@ -613,7 +613,42 @@ def get_transit_statistics(link_data, line_data):
 
     transit_statistics = pd.concat([directional_miles, service_miles, service_hours])
     return transit_statistics
-    
+
+
+# number of transit trips to and from summary zones
+# takes the dataframe from load_trips_w_skims()
+def get_transit_trips_by_geo(trips, database_folder):
+    print("Calculating transit trips by summary geo...")
+
+    # load zone to geo mapper
+    zone_mapper = pd.read_csv(os.path.join(database_folder, "data", "transit_summary_geo.csv"))
+    zone_mapper = zone_mapper.set_index("zone17").to_dict()["geo"]
+
+    # filter to just transit trips
+    transit_trips = trips[trips["gen_mode"]=="Transit"].copy()
+
+    # calculate trip origins
+    trip_origins = transit_trips.copy()
+    trip_origins["geo"] = transit_trips["o_zone"].apply(lambda x: zone_mapper.get(x, "Other"))
+    trip_origins["dir"] = "Origin"
+    trip_origins = trip_origins.groupby(["geo", "dir"], as_index = False).agg({"trips": "sum"})
+
+    # calculate trip destinations
+    trip_destinations = transit_trips.copy()
+    trip_destinations["geo"] = transit_trips["d_zone"].apply(lambda x: zone_mapper.get(x, "Other"))
+    trip_destinations["dir"] = "Destination"
+    trip_destinations = trip_destinations.groupby(["geo", "dir"], as_index = False).agg({"trips": "sum"})
+
+    trips_by_geo = pd.concat([trip_origins, trip_destinations])
+    trips_by_geo = sort_df(
+        df = trips_by_geo,
+        sort_dict = {
+            "geo": ["North Chicago", "Central Chicago", "South Chicago", "North Suburban Cook", "Central Suburban Cook", "South Suburban Cook", "DuPage", "Kane", "Kendall", "Lake", "McHenry", "Will", "Illinois balance", "Indiana", "Wisconsin"],
+            "dir": ["Origin", "Destination"]
+        }
+    )
+
+    return trips_by_geo
 
 
 ############################################################################################################
@@ -631,6 +666,7 @@ if __name__ == "__main__":
     output_vmtstats = workspace + '\\report\\vmt_statistics.csv' #output of RUN_VMT_STATISTICS
     output_runstats = workspace + '\\report\\final_run_statistics.csv' #output of FINAL_RUN_STATISTICS
     output_transitstats = workspace + '\\report\\transit_statistics.csv' # new transit statistics
+    output_transitgeo = workspace + '\\report\\transit_by_geo.csv' # new transit trips by summary geo
 
     # get transit data from emmebank
     transit_links, transit_lines = load_transit_data(workspace)
@@ -662,6 +698,9 @@ if __name__ == "__main__":
         (trips["d_zone"].apply(zone2naa))
     ].copy()
     naa_person_trips, naa_transit_share, naa_trip_distance, naa_trip_duration = get_trips_w_skims_statistics(naa_trips, "NON-ATTAINMENT AREA")
+
+    # calculate the number of transit trips by summary geography
+    transit_trips_by_geo = get_transit_trips_by_geo(trips, workspace)
 
     print('    Done! Formatting data...')
 
@@ -698,9 +737,11 @@ if __name__ == "__main__":
     # runstats["value"] = runstats["value"].apply(format_numbers)
     # vmt_by_geo["VMT"] = vmt_by_geo["VMT"].apply(format_numbers)
     # transit_statistics["value"] = transit_statistics["value"].apply(format_numbers)
+    # transit_trips_by_geo.to_csv(output_transitgeo, index = False).apply(format_numbers)
 
     runstats.to_csv(output_runstats, index = False)
     vmt_by_geo.to_csv(output_vmtstats, index = False)
     transit_statistics.to_csv(output_transitstats, index = False)
+    transit_trips_by_geo.to_csv(output_transitgeo, index = False)
 
     print(f'All done! Outputs exported to: \n    Final Run Statistics: {output_runstats} \n    VMT Statistics: {output_vmtstats} \n    Transit Statistics: {output_transitstats}')
