@@ -1,13 +1,26 @@
+"""Transform GTFS transit scenarios and export Emme transit data tables.
+
+The module recodes route IDs, transfers stop and fare attributes,
+calculates time-of-day values, transforms transit networks, and exports
+itineraries and tabular network data.
+"""
+
+import logging
 import statistics
+from collections.abc import Iterable
+from pathlib import Path
+from typing import Any
 
 import geopandas as gpd
-from inro.emme.desktop.worksheet import Column
+from inro.emme.desktop.worksheet import Column  # type: ignore
 
-from tbmtools.transit import config
+from tbmtools.core.config import config
+from tbmtools.project import project
+
+logger = logging.getLogger("update-transit")
 
 cta_rail_route_id_codes = [('Blue','bl'),
                            ('Brn', 'br'),
-                           ('G', 'gr'),
                            ('Org', 'or'),
                            ('Pink', 'pk'),
                            ('P', 'pr'),
@@ -27,7 +40,9 @@ metra_route_id_codes = [('BNSF', 'bn'),
                         ('UP-W', 'uw')]
 
 nictd_route_id_codes = [('so_shore', 'ss'),
-                        ('mo_co', 'mc')]
+                        ('Lakeshore', 'ss'),
+                        ('mo_co', 'mc'),
+                        ('Monon', 'mc')]
 
 transit_tod_hours = {'1': list(range(18, 24)) + list(range(6)),
                      '2': list(range(6, 9)),
@@ -100,28 +115,62 @@ rail_segment_table_schema = {'tr_line': 'line',
                              'arr_time': '@stop_arrival',
                              'imputed': '""'}
 
-copy_scenario = None
-create_extra_attribute = None
-network_calculator = None
-export_transit_lines = None
 
+def recode_transit_line_ids(scenario: Any) -> None:
+    """Recode transit-line IDs using mode and route identifiers.
 
-def construct_tool_objects(modeller_object):
-    global copy_scenario, create_extra_attribute, network_calculator, export_transit_lines
-    copy_scenario = modeller_object.tool('inro.emme.data.scenario.copy_scenario')
-    create_extra_attribute = modeller_object.tool('inro.emme.data.extra_attribute.create_extra_attribute')
-    network_calculator = modeller_object.tool('inro.emme.network_calculation.network_calculator')
-    export_transit_lines = modeller_object.tool('inro.emme.data.network.transit.export_transit_lines')
+    Rail IDs include a configured route code; other IDs are based on the
+    lower-case mode ID. Numeric suffixes are assigned per generated
+    prefix, beginning at 400 for rail and 50000 for other modes.
+    Publishes the modified network to the scenario.
 
+    Parameters
+    ----------
+    scenario
+        Scenario containing the transit lines to recode.
+    """
 
-def recode_transit_line_ids(scenario):
-    route_id_codes = dict(cta_rail_route_id_codes + metra_route_id_codes + nictd_route_id_codes)
+    def green_line_branch_code(transit_line):
+        branch_code_by_branch_stop_name = {"Ashland/63rd": "ga",
+                                           "East 63rd-Cottage Grove": "gc"}
+        branch_stop_names = list(branch_code_by_branch_stop_name.keys())
+
+        # Select stop names.
+        stop_names = [transit_segment["#stop_name"]
+                      for transit_segment in transit_line.segments(include_hidden=True)]
+
+        # Filter for branch stops.
+        stop_names = [stop_name
+                      for stop_name in stop_names
+                      if any(branch_stop_name in stop_name
+                             for branch_stop_name in branch_stop_names)]
+
+        # Verify that one stop remains.
+        if len(stop_names) != 1:
+            raise ValueError("Unable to determine Green Line branch for "
+                             f"transit_line.id={transit_line.id} from "
+                             f"stop_names={stop_names}.")
+
+        # Get the branch code for that stop.
+        for branch_stop_name, branch_code in branch_code_by_branch_stop_name.items():
+            if branch_stop_name in stop_names[0]:
+                code = branch_code
+
+        return code
+
+    route_id_code = dict(cta_rail_route_id_codes
+                         + metra_route_id_codes
+                         + nictd_route_id_codes)
     id_numbers = {}
     network = scenario.get_network()
     for transit_line in network.transit_lines():
         if transit_line.mode.id in ['C', 'M']:
             route_id = transit_line['#route_name'].split(' - ')[0]
-            id_characters = transit_line.mode.id.lower() + route_id_codes[route_id]
+            if route_id == "G":
+                route_code = green_line_branch_code(transit_line)
+            else:
+                route_code = route_id_code[route_id]
+            id_characters = transit_line.mode.id.lower() + route_code
             if id_characters in id_numbers:
                 id_numbers[id_characters] += 1
             else:
@@ -136,7 +185,80 @@ def recode_transit_line_ids(scenario):
     scenario.publish_network(network)
 
 
-def compute_transit_line_tod(scenario):
+def transfer_segment_data(transformed_gtfs_scenario: Any) -> None:
+    """Transfer stop times and service times to segment fields.
+
+    Creates ``@stop_arrival`` and ``@stop_departure`` and copies the
+    corresponding values from ``us1`` and ``us2``. Copies ``us3`` to
+    ``@stop_time`` and to ``us1`` for all transit segments.
+
+    Parameters
+    ----------
+    transformed_gtfs_scenario
+        Transformed scenario whose transit-segment data will be updated.
+    """
+    # Copy stop arrival time from us1.
+    project.create_extra_attribute(
+        extra_attribute_type='TRANSIT_SEGMENT',
+        extra_attribute_name='@stop_arrival',
+        extra_attribute_description='arrival time (seconds after midnight)',
+        overwrite=True,
+        scenario=transformed_gtfs_scenario
+    )
+    project.network_calculator(specification={'type': 'NETWORK_CALCULATION',
+                                              'result': '@stop_arrival',
+                                              'expression': 'us1',
+                                              'selections': {'transit_line': 'all',
+                                                             'link': 'all'}},
+                               scenario=transformed_gtfs_scenario)
+
+    # Copy stop departure time from us2.
+    project.create_extra_attribute(
+        extra_attribute_type='TRANSIT_SEGMENT',
+        extra_attribute_name='@stop_departure',
+        extra_attribute_description='departure time (seconds after midnight)',
+        overwrite=True,
+        scenario=transformed_gtfs_scenario
+    )
+    project.network_calculator(specification={'type': 'NETWORK_CALCULATION',
+                                              'result': '@stop_departure',
+                                              'expression': 'us2',
+                                              'selections': {'transit_line': 'all',
+                                                             'link': 'all'}},
+                               scenario=transformed_gtfs_scenario)
+
+    # Copy inter-stop service time from us3.
+    project.network_calculator(specification={'type': 'NETWORK_CALCULATION',
+                                              'result': '@stop_time',
+                                              'expression': 'us3',
+                                              'selections': {'transit_line': 'all',
+                                                             'link': 'all'}},
+                               scenario=transformed_gtfs_scenario)
+
+    # Copy inter-stop service time to us1.
+    project.network_calculator(specification={'type': 'NETWORK_CALCULATION',
+                                              'result': 'us1',
+                                              'expression': 'us3',
+                                              'selections': {'transit_line': 'all',
+                                                             'link': 'all'}},
+                               scenario=transformed_gtfs_scenario)
+
+
+def compute_transit_line_tod(scenario: Any) -> None:
+    """Assign each transit line a time-of-day code.
+
+    Creates ``@stop_departure_hour`` and ``@transit_tod`` attributes,
+    assigns each segment's departure hour, and sets each line's
+    time-of-day code to the statistical mode of its segment periods.
+    Period-to-hour mappings are defined by ``transit_tod_hours``.
+    Publishes the modified network.
+
+    Parameters
+    ----------
+    scenario
+        Scenario containing transit lines and segment stop-departure
+        times.
+    """
     scenario.create_extra_attribute(type='TRANSIT_SEGMENT',
                                     id='@stop_departure_hour')
     scenario.create_extra_attribute(type='TRANSIT_LINE',
@@ -157,7 +279,22 @@ def compute_transit_line_tod(scenario):
     scenario.publish_network(network)
 
 
-def compute_metra_segment_fares(scenario, gdb):
+def compute_metra_segment_fares(scenario: Any, gdb: str | Path) -> None:
+    """Calculate and assign fares for Metra transit segments.
+
+    Reads station-to-fare-zone assignments from the ``station_zone``
+    layer and monthly fares from the ``zone_fare`` layer in ``gdb``. For
+    Metra lines other than SSL services, assigns a fare when a segment
+    crosses fare zones. Publishes the modified network.
+
+    Parameters
+    ----------
+    scenario
+        Scenario containing Metra transit lines and segments.
+    gdb
+        Geodatabase containing the ``station_zone`` and ``zone_fare``
+        layers.
+    """
     # Read fare zones and nodes into a dictionary.
     fare_zone_nodes = {}
     station_zone_tbl = gpd.read_file(gdb, layer="station_zone")
@@ -168,6 +305,7 @@ def compute_metra_segment_fares(scenario, gdb):
             fare_zone_nodes[fare_zone] += [node]
         else:
             fare_zone_nodes[fare_zone] = [node]
+
     # Read monthly zonal fares into a dictionary.
     zone_fares = {}
     zone_fare_tbl = gpd.read_file(gdb, layer="zone_fare")
@@ -175,6 +313,7 @@ def compute_metra_segment_fares(scenario, gdb):
         dest_zone = row["destination_zone"]
         monthly_fare_from_a = row["monthly"]
         zone_fares[dest_zone] = monthly_fare_from_a
+
     # Update @zfare for Metra segments.
     network = scenario.get_network()
     for transit_line in network.transit_lines():
@@ -193,85 +332,54 @@ def compute_metra_segment_fares(scenario, gdb):
     scenario.publish_network(network)
 
 
-def copy_gtfs_scenario():
-    """Make a copy of the GTFS transit network scenario."""
-    if config.MODELLER.emmebank.scenario('901'):
-        config.MODELLER.emmebank.delete_scenario('901')
-    transformed_gtfs_scenario = copy_scenario(from_scenario='900',
-                                              scenario_id='901',
-                                              scenario_title='Transformed GTFS Transit Network')
+def transform_network(transformed_gtfs_scenario: Any, trip_aggregation: bool) -> None:
+    """Transform the copied GTFS network for itinerary and table export.
 
-    return transformed_gtfs_scenario
+    Recodes transit-line IDs, transfers segment data, and either
+    combines night headways for trip-aggregated service or computes line
+    time-of-day codes. It also assigns Metra segment fares, copies zone
+    fares to ``us2``, and sets line layover and segment dwell times.
 
-
-def transfer_segment_data(transformed_gtfs_scenario):
-    # Copy stop arrival time from us1.
-    create_extra_attribute(extra_attribute_type='TRANSIT_SEGMENT',
-                           extra_attribute_name='@stop_arrival',
-                           extra_attribute_description='arrival time (seconds after midnight)',
-                           overwrite=True,
-                           scenario=transformed_gtfs_scenario)
-    network_calculator(specification={'type': 'NETWORK_CALCULATION',
-                                      'result': '@stop_arrival',
-                                      'expression': 'us1',
-                                      'selections': {'transit_line': 'all',
-                                                     'link': 'all'}},
-                       scenario=transformed_gtfs_scenario)
-    # Copy stop departure time from us2.
-    create_extra_attribute(extra_attribute_type='TRANSIT_SEGMENT',
-                           extra_attribute_name='@stop_departure',
-                           extra_attribute_description='departure time (seconds after midnight)',
-                           overwrite=True,
-                           scenario=transformed_gtfs_scenario)
-    network_calculator(specification={'type': 'NETWORK_CALCULATION',
-                                      'result': '@stop_departure',
-                                      'expression': 'us2',
-                                      'selections': {'transit_line': 'all',
-                                                     'link': 'all'}},
-                       scenario=transformed_gtfs_scenario)
-    # Copy inter-stop service time from us3.
-    network_calculator(specification={'type': 'NETWORK_CALCULATION',
-                                      'result': '@stop_time',
-                                      'expression': 'us3',
-                                      'selections': {'transit_line': 'all',
-                                                     'link': 'all'}},
-                       scenario=transformed_gtfs_scenario)
-    # Copy inter-stop service time to us1.
-    network_calculator(specification={'type': 'NETWORK_CALCULATION',
-                                      'result': 'us1',
-                                      'expression': 'us3',
-                                      'selections': {'transit_line': 'all',
-                                                     'link': 'all'}},
-                       scenario=transformed_gtfs_scenario)
-
-
-def transform_network(transformed_gtfs_scenario, trip_aggregation):
+    Parameters
+    ----------
+    transformed_gtfs_scenario
+        Scenario to transform.
+    trip_aggregation
+        If ``True``, calculate a combined night headway; otherwise,
+        calculate a time-of-day code for each transit line.
+    """
     # Transform line IDs.
     recode_transit_line_ids(transformed_gtfs_scenario)
     transfer_segment_data(transformed_gtfs_scenario)
+
     # If trips are aggregated, combine night headways. Otherwise, add
     # transit TOD to each trip.
-    # if transformed_gtfs_scenario.extra_attribute('@hdw_nt1') and transformed_gtfs_scenario.extra_attribute('@hdw_nt2'):
     if trip_aggregation:
-        transformed_gtfs_scenario.create_extra_attribute(type='TRANSIT_LINE',
-                                                         id='@hdw_nt')
-        network_calculator(specification={'type': 'NETWORK_CALCULATION',
-                                          'result': '@hdw_nt',
-                                          'expression': '999 .min. (720 / (((@hdw_nt1 < 999) * (360 / @hdw_nt1)) + ((@hdw_nt2 < 999) * (360 / @hdw_nt2))))',
-                                          'selections': {'transit_line': 'all'}},
-                           scenario=transformed_gtfs_scenario)
+        transformed_gtfs_scenario.create_extra_attribute(type='TRANSIT_LINE', id='@hdw_nt')
+        project.network_calculator(
+            specification={
+                'type': 'NETWORK_CALCULATION',
+                'result': '@hdw_nt',
+                'expression': ('999 .min. (720 / (((@hdw_nt1 < 999) * (360 / @hdw_nt1))'
+                               '+ ((@hdw_nt2 < 999) * (360 / @hdw_nt2))))'),
+                'selections': {'transit_line': 'all'}
+            },
+            scenario=transformed_gtfs_scenario
+        )
     else:
         compute_transit_line_tod(transformed_gtfs_scenario)
+
     # Add fares to Metra segments.
-    compute_metra_segment_fares(transformed_gtfs_scenario,
-                                             gdb=config.mrn)
+    compute_metra_segment_fares(transformed_gtfs_scenario, gdb=config.mrn)
+
     # Copy zone fare to us2.
-    network_calculator(specification={'type': 'NETWORK_CALCULATION',
-                                      'result': 'us2',
-                                      'expression': '@zfare',
-                                      'selections': {'transit_line': 'all',
-                                                     'link': 'all'}},
-                       scenario=transformed_gtfs_scenario)
+    project.network_calculator(specification={'type': 'NETWORK_CALCULATION',
+                                              'result': 'us2',
+                                              'expression': '@zfare',
+                                              'selections': {'transit_line': 'all',
+                                                             'link': 'all'}},
+                               scenario=transformed_gtfs_scenario)
+
     # Set layover and dwell time.
     network = transformed_gtfs_scenario.get_network()
     for transit_line in network.transit_lines():
@@ -282,46 +390,93 @@ def transform_network(transformed_gtfs_scenario, trip_aggregation):
     transformed_gtfs_scenario.publish_network(network)
 
 
-def export_itineraries(transit_networks, trip_aggregation, transformed_gtfs_scenario):
-    """Export transit lines by mode and TOD."""
+def export_itineraries(transit_networks: Iterable[str], trip_aggregation: bool,
+        transformed_gtfs_scenario: Any) -> None:
+    """Export transit-line itineraries for each network and time period.
+
+    Uses the mode groups in ``network_modes`` and exports one
+    itinerary file per network and period. For trip-aggregated service,
+    the period headway attribute is copied to ``hdw`` before export;
+    otherwise, lines are selected by their ``@transit_tod`` value.
+
+    Parameters
+    ----------
+    transit_networks
+        Network names, such as ``"bus"`` and ``"rail"``.
+    trip_aggregation
+        Whether to select and export lines using aggregated headways.
+    transformed_gtfs_scenario
+        Scenario containing the transformed transit network.
+    """
     for network in transit_networks:
         modes = network_modes[network]
         for tod in range(1, 5):
             if trip_aggregation:
+
                 # Copy TOD headway to hdw.
-                network_calculator(specification={'type': 'NETWORK_CALCULATION',
-                                                  'result': 'hdw',
-                                                  'expression': f'@hdw_{transit_periods[tod - 1]}',
-                                                  'selections': {'transit_line': 'all'}},
-                                   scenario=transformed_gtfs_scenario)
-                export_transit_lines(selection=f'mode={modes} and hdw=0,720',
-                                     export_file=str(config.PROJ_DIR.joinpath('output', f'{network}.itinerary_{tod}')),
-                                     scenario=transformed_gtfs_scenario,
-                                     include_first_hidden_data=False)
+                project.network_calculator(
+                    specification={'type': 'NETWORK_CALCULATION',
+                                   'result': 'hdw',
+                                   'expression': f'@hdw_{transit_periods[tod - 1]}',
+                                   'selections': {'transit_line': 'all'}},
+                    scenario=transformed_gtfs_scenario
+                )
+                project.export_transit_lines(
+                    selection=f'mode={modes} and hdw=0,720',
+                    export_file=str(project.dir.joinpath('output', f'{network}.itinerary_{tod}')),
+                    scenario=transformed_gtfs_scenario,
+                    include_first_hidden_data=False
+                )
             else:
-                export_transit_lines(selection=f'mode={modes} and @transit_tod={tod}',
-                                     export_file=str(config.PROJ_DIR.joinpath('output', f'{network}.itinerary_{tod}')),
-                                     scenario=transformed_gtfs_scenario,
-                                     include_first_hidden_data=False)
+                project.export_transit_lines(
+                    selection=f'mode={modes} and @transit_tod={tod}',
+                    export_file=str(project.dir.joinpath('output', f'{network}.itinerary_{tod}')),
+                    scenario=transformed_gtfs_scenario,
+                    include_first_hidden_data=False
+                )
 
 
-def export_data_tables(transformed_gtfs_scenario, transit_network):
-    config.MODELLER.desktop.data_explorer().replace_primary_scenario(transformed_gtfs_scenario)
+def export_data_tables(transformed_gtfs_scenario: Any, transit_network: str) -> None:
+    """Export the current transit-line and segment tables to CSV.
+
+    Sets the transformed scenario as the primary scenario, configures a
+    network table using the bus or rail schema, and exports line and
+    segment data to separate CSV files in the project output directory.
+    Integer fields are assigned integer data types before export.
+
+    Parameters
+    ----------
+    transformed_gtfs_scenario
+        Scenario from which the transit tables are exported.
+    transit_network
+        Network schema to export; must be a key in the bus/rail table
+        specification (``"bus"`` or ``"rail"``).
+    """
+    project.modeller.desktop.data_explorer().replace_primary_scenario(transformed_gtfs_scenario)
 
     tbl_specs = {"bus": {"filter": 'match("BEPQL", mode)',
                          "schema": {"line": bus_line_table_schema,
                                     "segment": bus_segment_table_schema},
                          "integer_fields": {"line": ['vehicle_type', 'direction'],
-                                            "segment": ['itin_a', 'itin_b', 'itin_order', 'layover', 'dwell_code', 'ttf']}},
+                                            "segment": ['itin_a',
+                                                        'itin_b',
+                                                        'itin_order',
+                                                        'layover',
+                                                        'dwell_code',
+                                                        'ttf']}},
                  "rail": {"filter": 'match("CM", mode)',
                           "schema": {"line": rail_line_table_schema,
                                      "segment": rail_segment_table_schema},
                           "integer_fields": {"line": ['veh_type', 'direction'],
-                                             "segment": ['itin_a', 'itin_b', 'it_order', 'layover', 'dw_code']}}}
+                                             "segment": ['itin_a',
+                                                         'itin_b',
+                                                         'it_order',
+                                                         'layover',
+                                                         'dw_code']}}}
 
-    print(f"Exporting {transit_network} data tables")
+    logger.info(f"Exporting {transit_network} data tables")
 
-    line_table = config.MODELLER.desktop.project.new_network_table(type='TRANSIT_LINE')
+    line_table = project.modeller.desktop.project.new_network_table(type='TRANSIT_LINE')
     line_table.par('Filter').set(tbl_specs[transit_network]["filter"])
     for n, (field, attribute) in enumerate(tbl_specs[transit_network]["schema"]["line"].items()):
         column = Column()
@@ -332,13 +487,14 @@ def export_data_tables(transformed_gtfs_scenario, transit_network):
     for attribute in line_data.attributes():
         if attribute.name in tbl_specs[transit_network]["integer_fields"]["line"]:
             attribute.change_atype('INTEGER')
-        if attribute.name == 'geometry':
-            print(attribute.geometry_type, attribute.spatial_reference.name)
-    line_data.export_to_csv(filename=str(config.PROJ_DIR.joinpath('output', f'{transit_network}_lines_current.csv')), separator=',')
+    line_data.export_to_csv(filename=str(project.dir.joinpath('output',
+                                                              f'{transit_network}_lines_current.csv')),
+                            separator=',')
 
-    segments_table = config.MODELLER.desktop.project.new_network_table(type='TRANSIT_SEGMENT')
+    segments_table = project.modeller.desktop.project.new_network_table(type='TRANSIT_SEGMENT')
     segments_table.par('Filter').set(f'{tbl_specs[transit_network]["filter"]} && not(isHidden)')
-    for n, (field, attribute) in enumerate(tbl_specs[transit_network]["schema"]["segment"].items()):
+    for n, (field, attribute) in enumerate(
+            tbl_specs[transit_network]["schema"]["segment"].items()):
         column = Column()
         column.name = field
         column.expression = attribute
@@ -347,17 +503,7 @@ def export_data_tables(transformed_gtfs_scenario, transit_network):
     for attribute in segments_data.attributes():
         if attribute.name in tbl_specs[transit_network]["integer_fields"]["segment"]:
             attribute.change_atype('INTEGER')
-        if attribute.name == 'geometry':
-            print(attribute.geometry_type, attribute.spatial_reference.name)
-    segments_data.export_to_csv(filename=str(config.PROJ_DIR.joinpath('output', f'{transit_network}_segments_current.csv')), separator=',')
-
-
-def run(transit_networks, trip_aggregation):
-    construct_tool_objects(config.MODELLER)
-    transformed_gtfs_scenario = copy_gtfs_scenario()
-    transform_network(transformed_gtfs_scenario, trip_aggregation)
-    export_itineraries(transit_networks, trip_aggregation, transformed_gtfs_scenario)
-    # Export data tables for MHN and MRN.
-    if not trip_aggregation:
-        for transit_network in transit_networks:
-            export_data_tables(transformed_gtfs_scenario, transit_network)
+    segments_data.export_to_csv(
+        filename=str(project.dir.joinpath('output', f'{transit_network}_segments_current.csv')),
+        separator=','
+    )
