@@ -1,44 +1,67 @@
 # Configuration file for the Sphinx documentation builder.
-#
+
 # For the full list of built-in configuration values, see the documentation:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 
-import pathlib
-import sys
-
 # -- Path setup --------------------------------------------------------------
-# If extensions (or modules to document with autodoc) are in another directory,
-# add these directories to sys.path here. If the directory is relative to the
-# documentation root, use os.path.abspath to make it absolute, like shown here.
-#
-# import os
-# import sys
-# sys.path.insert(0, os.path.abspath('.'))
+from pathlib import Path
+
+pyproject_path = Path(__file__).resolve().parents[1].joinpath('pyproject.toml')
 
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
+import tomllib
+
+with pyproject_path.open("rb") as f:
+    pyproject_data = tomllib.load(f)
 
 project = 'CMAP Trip-Based Travel Demand Model'
-copyright = '2024, CMAP'
 author = 'CMAP'
-release = 'c24q2'
+copyright = '2026, CMAP'
+version = pyproject_data["project"]["version"]
+release = pyproject_data["project"]["version"]
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
+needs_sphinx = '9.0.4'
+extensions = [
+    'myst_parser',
+    'sphinxcontrib.mermaid',
+    'sphinx.ext.napoleon',
+    'sphinx.ext.autosummary',
+    'sphinx_rtd_theme',
+    'autoapi.extension',
+    'sphinx.ext.viewcode'
+]
 
-extensions = ['myst_parser',
-              'sphinxcontrib.mermaid',
-              'sphinx.ext.napoleon',
-              'sphinx.ext.autodoc',
-              'sphinx.ext.autosummary',
-              'sphinx_rtd_theme']
-myst_heading_anchors = 2
-templates_path = ['_templates']
-exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
+# -- Options for source files
+# https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-source-files
+exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store', 'utils']
 
+# -- Builder options
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
-
 html_theme = 'sphinx_rtd_theme'
-# html_static_path = ['_static']
-mermaid_d3_zoom = True
+
+# -- Extension options
+# -- Napoleon options for NumPy style docstring support
+# https://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html#configuration
+napoleon_google_docstring = False
+napoleon_numpy_docstring = True
+napoleon_use_param = True
+napoleon_use_rtype = True
+
+# -- MyST options for parsing Markdown and rendering it
+# https://myst-parser.readthedocs.io/en/v0.16.1/sphinx/reference.html
+myst_heading_anchors = 2
+
+# -- AutoAPI options for generating API documentation
+# https://sphinx-autoapi.readthedocs.io/en/latest/reference/config.html
+autoapi_dirs = ['../packages/tbmtools/src']
+autoapi_options = ['members', 'undoc-members']
+autoapi_add_toctree_entry = False
+autoapi_keep_files = False
+
+# -- Mermaid options for embedding mermaid diagrams
+# https://sphinxcontrib-mermaid-demo.readthedocs.io/en/latest/src/configuration.html#
+mermaid_zoom = True
