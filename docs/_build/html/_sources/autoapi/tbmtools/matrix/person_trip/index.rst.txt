@@ -1,0 +1,110 @@
+tbmtools.matrix.person_trip
+===========================
+
+.. py:module:: tbmtools.matrix.person_trip
+
+.. autoapi-nested-parse::
+
+   Export person-trip matrices from trip rosters and Emme model outputs.
+
+   This module provides utilities for assembling auto and transit person-trip
+   matrices, writing them to CSV files, and building a trip roster from
+   choice-simulator parquet outputs. It is used to convert trip-level data into
+   matrix-ready files for downstream analysis and reporting.
+
+
+
+
+
+Module Contents
+---------------
+
+.. py:function:: export_auto(proj_dir, out_dir, trip_roster_path)
+
+   Create auto person trip matrices from a trip roster and export the
+   matrices to CSVs.
+
+   :param proj_dir: Path to the Emme project directory. If a string is provided, it is
+                    converted to a resolved pathlib.Path.
+   :type proj_dir: str or pathlib.Path
+   :param out_dir: Root output directory where `trips/` and `trips/hov_trips/` are created.
+   :type out_dir: str or pathlib.Path
+   :param trip_roster_path: Path to the CSV trip roster file used to build auto person matrices.
+   :type trip_roster_path: str or pathlib.Path
+
+   :returns: A tuple containing the auto trip export directory and the HOV trip
+             subdirectory.
+   :rtype: tuple[pathlib.Path, pathlib.Path]
+
+   .. rubric:: Notes
+
+   The function reads the roster with pandas, generates auto person trip
+   matrices for multiple trip purposes and modes using `matrix_from_roster`,
+   writes totals to `auto_person_trip_totals.txt`, and moves HOV matrices
+   into the `hov_trips/` subdirectory.
+
+
+.. py:function:: export_transit(proj_dir, out_dir, scenario_code, modeller)
+
+   Export daily transit person trip matrices from an emmebank to CSVs.
+
+   :param proj_dir: Path to the Emme project directory. If a string is provided, it is
+                    converted to a resolved ``pathlib.Path``.
+   :type proj_dir: str or pathlib.Path
+   :param out_dir: Root output directory where the ``trips/`` subdirectory is created.
+   :type out_dir: str or pathlib.Path
+   :param scenario_code: Scenario year code used to select the daily Emme scenario
+                         (``{scenario_code}29``).
+   :type scenario_code: int
+   :param modeller: Modeller instance used to construct the matrix export tool.
+   :type modeller: inro.modeller.Modeller
+
+   :returns: Path to the directory containing exported transit trip CSV files.
+   :rtype: pathlib.Path
+
+   .. rubric:: Notes
+
+   The function exports transit person trip matrices for fixed matrix IDs
+   from the daily scenario and writes them into the ``trips/`` directory.
+
+
+.. py:function:: export_trip_roster(proj_dir, out_dir, out_filename)
+
+   Assemble a trip roster from parquet job files and export it as a CSV.
+
+   :param proj_dir: Path to the Emme project directory containing
+                    `Database/cache/choice_simulator_trips_out`.
+   :type proj_dir: str or pathlib.Path
+   :param out_dir: Output directory where the exported CSV file will be written.
+   :type out_dir: str or pathlib.Path
+   :param out_filename: Name of the exported CSV file.
+   :type out_filename: str
+
+   :returns: Path to the exported trip roster CSV file.
+   :rtype: pathlib.Path
+
+
+.. py:function:: matrix_from_roster(name, spec, out_dir, roster, report)
+
+   Export a matrix from a trip roster using a specification.
+
+   :param name: Base file name to use for the exported CSV (e.g. "hbw_auto").
+   :type name: str
+   :param spec:
+                Specification dictionary containing:
+                    - 'description' : str
+                    - 'purpose' : list[str]
+                    - 'mode' : iterable[int]
+                    - 'format' : {'PA', 'OD'}
+   :type spec: dict
+   :param out_dir: Directory where the output CSV file will be written.
+   :type out_dir: str or pathlib.Path
+   :param roster: Trip roster containing columns including 'purpose', 'mode', 'o_zone',
+                  'd_zone', and 'trips'.
+   :type roster: pandas.DataFrame
+   :param report: Path to a text report file where trip totals are appended.
+   :type report: str or pathlib.Path
+
+   :rtype: None
+
+

@@ -5,17 +5,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Python Module Index &mdash; CMAP Trip-Based Travel Demand Model c24q2 documentation</title>
+  <title>Python Module Index &mdash; CMAP Trip-Based Travel Demand Model 26.4.22 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=e7a3b759"></script>
+      <script src="_static/documentation_options.js?v=08cf57ab"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
       <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
 
 
@@ -178,8 +178,8 @@ const runMermaid = async (rerun) => {
                                     el.removeAttribute('data-mermaid-deferred');
                                     // Apply zoom to the now-rendered diagram, matching
                                     // the decoration visible diagrams receive.
-                                    if (true) {
-                                        addZoomToSvgs(d3.selectAll(".mermaid").select(function() {
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
                                             return this.querySelector("svg");
                                         }));
                                     }
@@ -202,10 +202,10 @@ const runMermaid = async (rerun) => {
     const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
     const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
 
-    if (true) {
-        const mermaids_to_add_zoom = -1 === -1 ? mermaids_active.length : -1;
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
         if(mermaids_to_add_zoom > 0) {
-            var svgs = d3.selectAll(".mermaid").select(function() {
+            var svgs = d3.selectAll("").select(function() {
                 return this.querySelector("svg");
             });
             // Wait until every active (visible) diagram has rendered. Deferred
@@ -304,7 +304,7 @@ const runMermaid = async (rerun) => {
                 svg.style.maxWidth = '100%';
                 svg.style.display = 'block';
 
-                if (true) {
+                if (false) {
                     setTimeout(() => {
                         const g = svg.querySelector('g');
                         if (g) {
@@ -408,7 +408,7 @@ window.runMermaid = runMermaid;</script>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Package reference</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="tbmtools.html">tbmtools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoapi/tbmtools/index.html">tbmtools</a></li>
 </ul>
 
         </div>
@@ -449,12 +449,117 @@ window.runMermaid = runMermaid;</script>
        <td><img src="_static/minus.png" class="toggler"
               id="toggle-1" style="display: none" alt="-" /></td>
        <td>
-       <code class="xref">tbmtools</code></td><td>
+       <a href="autoapi/tbmtools/index.html#module-tbmtools"><code class="xref">tbmtools</code></a></td><td>
        <em></em></td></tr>
      <tr class="cg-1">
        <td></td>
        <td>&#160;&#160;&#160;
-       <a href="tbmtools.html#module-tbmtools.data_package"><code class="xref">tbmtools.data_package</code></a></td><td>
+       <a href="autoapi/tbmtools/cli/index.html#module-tbmtools.cli"><code class="xref">tbmtools.cli</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="autoapi/tbmtools/commands/index.html#module-tbmtools.commands"><code class="xref">tbmtools.commands</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="autoapi/tbmtools/commands/update_transit/index.html#module-tbmtools.commands.update_transit"><code class="xref">tbmtools.commands.update_transit</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="autoapi/tbmtools/core/index.html#module-tbmtools.core"><code class="xref">tbmtools.core</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="autoapi/tbmtools/core/config/index.html#module-tbmtools.core.config"><code class="xref">tbmtools.core.config</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="autoapi/tbmtools/core/extract_rail_network/index.html#module-tbmtools.core.extract_rail_network"><code class="xref">tbmtools.core.extract_rail_network</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="autoapi/tbmtools/core/gtfs_scenario/index.html#module-tbmtools.core.gtfs_scenario"><code class="xref">tbmtools.core.gtfs_scenario</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="autoapi/tbmtools/core/transit_feed/index.html#module-tbmtools.core.transit_feed"><code class="xref">tbmtools.core.transit_feed</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="autoapi/tbmtools/core/transit_tables/index.html#module-tbmtools.core.transit_tables"><code class="xref">tbmtools.core.transit_tables</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="autoapi/tbmtools/core/verification/index.html#module-tbmtools.core.verification"><code class="xref">tbmtools.core.verification</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="autoapi/tbmtools/core/verify_transit_network/index.html#module-tbmtools.core.verify_transit_network"><code class="xref">tbmtools.core.verify_transit_network</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="autoapi/tbmtools/data/index.html#module-tbmtools.data"><code class="xref">tbmtools.data</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="autoapi/tbmtools/data_package/index.html#module-tbmtools.data_package"><code class="xref">tbmtools.data_package</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="autoapi/tbmtools/matrix/index.html#module-tbmtools.matrix"><code class="xref">tbmtools.matrix</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="autoapi/tbmtools/matrix/person_trip/index.html#module-tbmtools.matrix.person_trip"><code class="xref">tbmtools.matrix.person_trip</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="autoapi/tbmtools/matrix/skim/index.html#module-tbmtools.matrix.skim"><code class="xref">tbmtools.matrix.skim</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="autoapi/tbmtools/matrix/vehicle_trip/index.html#module-tbmtools.matrix.vehicle_trip"><code class="xref">tbmtools.matrix.vehicle_trip</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="autoapi/tbmtools/network/index.html#module-tbmtools.network"><code class="xref">tbmtools.network</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="autoapi/tbmtools/network/highway/index.html#module-tbmtools.network.highway"><code class="xref">tbmtools.network.highway</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="autoapi/tbmtools/network/transit/index.html#module-tbmtools.network.transit"><code class="xref">tbmtools.network.transit</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="autoapi/tbmtools/project/index.html#module-tbmtools.project"><code class="xref">tbmtools.project</code></a></td><td>
+       <em></em></td></tr>
+     <tr class="cg-1">
+       <td></td>
+       <td>&#160;&#160;&#160;
+       <a href="autoapi/tbmtools/utils/index.html#module-tbmtools.utils"><code class="xref">tbmtools.utils</code></a></td><td>
        <em></em></td></tr>
    </table>
 
@@ -466,7 +571,7 @@ window.runMermaid = runMermaid;</script>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, CMAP.</p>
+    <p>&#169; Copyright 2026, CMAP.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

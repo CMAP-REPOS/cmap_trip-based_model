@@ -1,0 +1,34 @@
+tbmtools.matrix.vehicle_trip
+============================
+
+.. py:module:: tbmtools.matrix.vehicle_trip
+
+.. autoapi-nested-parse::
+
+   Export vehicle-trip matrices from Emme model outputs.
+
+   This module provides utilities for exporting vehicle trip matrices to CSV
+   files for downstream analysis and reporting.
+
+
+
+
+
+Module Contents
+---------------
+
+.. py:function:: export_auto(out_dir, scenario_code, modeller)
+
+   Export vehicle trip matrices from an emmebank to CSVs.
+
+   :param out_dir: Root output directory where the `trips` subdirectory will be created.
+   :type out_dir: str or pathlib.Path
+   :param scenario_code: Scenario year code used to select the daily Emme scenario.
+   :type scenario_code: int
+   :param modeller: Modeller instance used to construct the matrix export tool.
+   :type modeller: inro.modeller.Modeller
+
+   :returns: Path to the directory containing exported vehicle trip CSV files.
+   :rtype: pathlib.Path
+
+

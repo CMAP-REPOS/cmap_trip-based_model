@@ -1,0 +1,24 @@
+tbmtools.cli
+============
+
+.. py:module:: tbmtools.cli
+
+.. autoapi-nested-parse::
+
+   Command-line interface for executing common trip-based model tasks.
+
+   The ``tbmtools`` command provides utilities for packaging model run data
+   and updating transit networks.
+
+
+
+
+
+Module Contents
+---------------
+
+.. py:function:: main()
+
+   Parse command-line arguments and execute the command.
+
+

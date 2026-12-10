@@ -1,0 +1,271 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tbmtools.core.config &mdash; CMAP Trip-Based Travel Demand Model 26.4.22 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=08cf57ab"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="tbmtools.core.extract_rail_network" href="../extract_rail_network/index.html" />
+    <link rel="prev" title="tbmtools.core" href="../index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            CMAP Trip-Based Travel Demand Model
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Common tasks</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../pack.html">Packaging model data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../update.html">Updating transit networks</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Package reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">tbmtools</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../cli/index.html">tbmtools.cli</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../commands/index.html">tbmtools.commands</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../index.html">tbmtools.core</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html#submodules">Submodules</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/index.html">tbmtools.data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data_package/index.html">tbmtools.data_package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../matrix/index.html">tbmtools.matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../network/index.html">tbmtools.network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../project/index.html">tbmtools.project</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../utils/index.html">tbmtools.utils</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">CMAP Trip-Based Travel Demand Model</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">tbmtools</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">tbmtools.core</a></li>
+      <li class="breadcrumb-item active">tbmtools.core.config</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/autoapi/tbmtools/core/config/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-tbmtools.core.config">
+<span id="tbmtools-core-config"></span><h1>tbmtools.core.config<a class="headerlink" href="#module-tbmtools.core.config" title="Link to this heading"></a></h1>
+<p>Load and provide transit-network update configuration.</p>
+<p>The module reads <code class="docutils literal notranslate"><span class="pre">Scripts/update_transit.toml</span></code> from the active
+<code class="docutils literal notranslate"><span class="pre">tbmtools</span></code> project directory and constructs immutable configuration
+values for feed paths, base-network assets, calibration rules, and model
+parameters.</p>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="tbmtools.core.config.Config">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tbmtools.core.config.</span></span><span class="sig-name descname"><span class="pre">Config</span></span><a class="headerlink" href="#tbmtools.core.config.Config" title="Link to this definition"></a></dt>
+<dd><p>Update-transit configuration loaded from a TOML settings file.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.core.config.Config.cta_feed">
+<span class="sig-name descname"><span class="pre">cta_feed</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span><a class="headerlink" href="#tbmtools.core.config.Config.cta_feed" title="Link to this definition"></a></dt>
+<dd><p>Path to the CTA GTFS feed archive.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.core.config.Config.metra_feed">
+<span class="sig-name descname"><span class="pre">metra_feed</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span><a class="headerlink" href="#tbmtools.core.config.Config.metra_feed" title="Link to this definition"></a></dt>
+<dd><p>Path to the Metra GTFS feed archive.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.core.config.Config.pace_feed">
+<span class="sig-name descname"><span class="pre">pace_feed</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span><a class="headerlink" href="#tbmtools.core.config.Config.pace_feed" title="Link to this definition"></a></dt>
+<dd><p>Path to the Pace GTFS feed archive.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.core.config.Config.nictd_feed">
+<span class="sig-name descname"><span class="pre">nictd_feed</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span><a class="headerlink" href="#tbmtools.core.config.Config.nictd_feed" title="Link to this definition"></a></dt>
+<dd><p>Path to the NICTD GTFS feed archive.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.core.config.Config.date">
+<span class="sig-name descname"><span class="pre">date</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#tbmtools.core.config.Config.date" title="Link to this definition"></a></dt>
+<dd><p>Base date used to interpret the transit feeds.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.core.config.Config.year">
+<span class="sig-name descname"><span class="pre">year</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#tbmtools.core.config.Config.year" title="Link to this definition"></a></dt>
+<dd><p>Base-network model year.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.core.config.Config.mrn">
+<span class="sig-name descname"><span class="pre">mrn</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span><a class="headerlink" href="#tbmtools.core.config.Config.mrn" title="Link to this definition"></a></dt>
+<dd><p>Path to the model rail network data.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.core.config.Config.highway_nodes">
+<span class="sig-name descname"><span class="pre">highway_nodes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span><a class="headerlink" href="#tbmtools.core.config.Config.highway_nodes" title="Link to this definition"></a></dt>
+<dd><p>Path to the highway-node transaction file.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.core.config.Config.highway_links">
+<span class="sig-name descname"><span class="pre">highway_links</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span><a class="headerlink" href="#tbmtools.core.config.Config.highway_links" title="Link to this definition"></a></dt>
+<dd><p>Path to the highway-link transaction file.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.core.config.Config.transit_modes">
+<span class="sig-name descname"><span class="pre">transit_modes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span><a class="headerlink" href="#tbmtools.core.config.Config.transit_modes" title="Link to this definition"></a></dt>
+<dd><p>Path to the transit-mode transaction file.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.core.config.Config.transit_vehicles">
+<span class="sig-name descname"><span class="pre">transit_vehicles</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span><a class="headerlink" href="#tbmtools.core.config.Config.transit_vehicles" title="Link to this definition"></a></dt>
+<dd><p>Path to the transit-vehicle transaction file.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.core.config.Config.link_shape">
+<span class="sig-name descname"><span class="pre">link_shape</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span><a class="headerlink" href="#tbmtools.core.config.Config.link_shape" title="Link to this definition"></a></dt>
+<dd><p>Path to the link-shape transaction file.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.core.config.Config.missing_rail_links">
+<span class="sig-name descname"><span class="pre">missing_rail_links</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#tbmtools.core.config.Config.missing_rail_links" title="Link to this definition"></a></dt>
+<dd><p>Node pairs for rail links missing from the base network.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.core.config.Config.seasonal_cta">
+<span class="sig-name descname"><span class="pre">seasonal_cta</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#tbmtools.core.config.Config.seasonal_cta" title="Link to this definition"></a></dt>
+<dd><p>CTA seasonal route identifiers.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.core.config.Config.seasonal_pace">
+<span class="sig-name descname"><span class="pre">seasonal_pace</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#tbmtools.core.config.Config.seasonal_pace" title="Link to this definition"></a></dt>
+<dd><p>Pace seasonal route identifiers.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.core.config.Config.express_cta">
+<span class="sig-name descname"><span class="pre">express_cta</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#tbmtools.core.config.Config.express_cta" title="Link to this definition"></a></dt>
+<dd><p>CTA express route identifiers.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.core.config.Config.express_pace">
+<span class="sig-name descname"><span class="pre">express_pace</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#tbmtools.core.config.Config.express_pace" title="Link to this definition"></a></dt>
+<dd><p>Pace express route identifiers.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tbmtools.core.config.Config.load_from_toml">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">load_from_toml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">proj_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Self</span></span></span><a class="headerlink" href="#tbmtools.core.config.Config.load_from_toml" title="Link to this definition"></a></dt>
+<dd><p>Load and construct configuration settings from a TOML file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>proj_dir</strong> – Project directory containing the
+<code class="docutils literal notranslate"><span class="pre">Scripts/update_transit.toml</span></code> file.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>A configuration instance populated from the TOML settings.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="tbmtools.core.config.config">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.config.</span></span><span class="sig-name descname"><span class="pre">config</span></span><a class="headerlink" href="#tbmtools.core.config.config" title="Link to this definition"></a></dt>
+<dd><p>Default <a class="reference internal" href="#tbmtools.core.config.Config" title="tbmtools.core.config.Config"><code class="xref py py-class docutils literal notranslate"><span class="pre">Config</span></code></a> instance for the active project directory.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../index.html" class="btn btn-neutral float-left" title="tbmtools.core" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../extract_rail_network/index.html" class="btn btn-neutral float-right" title="tbmtools.core.extract_rail_network" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, CMAP.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

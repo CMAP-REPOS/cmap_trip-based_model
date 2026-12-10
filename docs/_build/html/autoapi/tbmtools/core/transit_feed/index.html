@@ -1,0 +1,432 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tbmtools.core.transit_feed &mdash; CMAP Trip-Based Travel Demand Model 26.4.22 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=08cf57ab"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="tbmtools.core.transit_tables" href="../transit_tables/index.html" />
+    <link rel="prev" title="tbmtools.core.gtfs_scenario" href="../gtfs_scenario/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            CMAP Trip-Based Travel Demand Model
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Common tasks</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../pack.html">Packaging model data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../update.html">Updating transit networks</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Package reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">tbmtools</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../cli/index.html">tbmtools.cli</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../commands/index.html">tbmtools.commands</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../index.html">tbmtools.core</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html#submodules">Submodules</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/index.html">tbmtools.data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data_package/index.html">tbmtools.data_package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../matrix/index.html">tbmtools.matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../network/index.html">tbmtools.network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../project/index.html">tbmtools.project</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../utils/index.html">tbmtools.utils</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">CMAP Trip-Based Travel Demand Model</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">tbmtools</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">tbmtools.core</a></li>
+      <li class="breadcrumb-item active">tbmtools.core.transit_feed</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/autoapi/tbmtools/core/transit_feed/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-tbmtools.core.transit_feed">
+<span id="tbmtools-core-transit-feed"></span><h1>tbmtools.core.transit_feed<a class="headerlink" href="#module-tbmtools.core.transit_feed" title="Link to this heading"></a></h1>
+<p>Read, clean, classify, and import transit agency GTFS feeds.</p>
+<p>The module extracts feed information, applies agency-specific
+corrections, classifies routes by service type, and imports cleaned
+feeds into an Emme scenario through the configured Modeller connection.</p>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="tbmtools.core.transit_feed.agency_modes">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_feed.</span></span><span class="sig-name descname"><span class="pre">agency_modes</span></span><a class="headerlink" href="#tbmtools.core.transit_feed.agency_modes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="tbmtools.core.transit_feed.logger">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_feed.</span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#tbmtools.core.transit_feed.logger" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.transit_feed.get_agency_id">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_feed.</span></span><span class="sig-name descname"><span class="pre">get_agency_id</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feed_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#tbmtools.core.transit_feed.get_agency_id" title="Link to this definition"></a></dt>
+<dd><p>Return the agency ID declared by a GTFS feed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>feed_dir</strong> – Directory containing the feed’s <code class="docutils literal notranslate"><span class="pre">agency.txt</span></code> file.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Value of the first row’s <code class="docutils literal notranslate"><span class="pre">agency_id</span></code> field.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.transit_feed.get_agency_name">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_feed.</span></span><span class="sig-name descname"><span class="pre">get_agency_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feed_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#tbmtools.core.transit_feed.get_agency_name" title="Link to this definition"></a></dt>
+<dd><p>Return the agency name declared by a GTFS feed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>feed_dir</strong> – Directory containing the feed’s <code class="docutils literal notranslate"><span class="pre">agency.txt</span></code> file.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Value of the first row’s <code class="docutils literal notranslate"><span class="pre">agency_name</span></code> field.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.transit_feed.get_route_ids">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_feed.</span></span><span class="sig-name descname"><span class="pre">get_route_ids</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feed_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#tbmtools.core.transit_feed.get_route_ids" title="Link to this definition"></a></dt>
+<dd><p>Return all route IDs in a GTFS feed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>feed_dir</strong> – Directory containing the feed’s <code class="docutils literal notranslate"><span class="pre">routes.txt</span></code> file.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Route IDs from the <code class="docutils literal notranslate"><span class="pre">route_id</span></code> column.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.transit_feed.get_route_short_name">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_feed.</span></span><span class="sig-name descname"><span class="pre">get_route_short_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feed_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">route_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#tbmtools.core.transit_feed.get_route_short_name" title="Link to this definition"></a></dt>
+<dd><p>Look up a route’s short name by its route ID.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>feed_dir</strong> – Directory containing the feed’s <code class="docutils literal notranslate"><span class="pre">routes.txt</span></code> file.</p></li>
+<li><p><strong>route_id</strong> – ID of the route to look up.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Short name for the matching route.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.transit_feed.cta_cleaner">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_feed.</span></span><span class="sig-name descname"><span class="pre">cta_cleaner</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pathlib.Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pandas.DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feed_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pandas.DataFrame</span></span></span><a class="headerlink" href="#tbmtools.core.transit_feed.cta_cleaner" title="Link to this definition"></a></dt>
+<dd><p>Apply Chicago Transit Authority-specific GTFS corrections.</p>
+<p>Adds a missing <code class="docutils literal notranslate"><span class="pre">agency_id</span></code> column to <code class="docutils literal notranslate"><span class="pre">agency.txt</span></code> or
+<code class="docutils literal notranslate"><span class="pre">routes.txt</span></code>, and fills missing route short names with their route
+IDs in <code class="docutils literal notranslate"><span class="pre">routes.txt</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>file</strong> – GTFS text file being processed.</p></li>
+<li><p><strong>df</strong> – Contents of <code class="docutils literal notranslate"><span class="pre">file</span></code>.</p></li>
+<li><p><strong>feed_dir</strong> – Feed directory, used to read the agency ID when required.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>The corrected feed table.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.transit_feed.pace_cleaner">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_feed.</span></span><span class="sig-name descname"><span class="pre">pace_cleaner</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pathlib.Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pandas.DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feed_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pandas.DataFrame</span></span></span><a class="headerlink" href="#tbmtools.core.transit_feed.pace_cleaner" title="Link to this definition"></a></dt>
+<dd><p>Apply Pace-specific GTFS corrections.</p>
+<p>For <code class="docutils literal notranslate"><span class="pre">routes.txt</span></code>, adds a missing agency ID and fills missing route
+short names using the route ID prefix before the first hyphen. For
+<code class="docutils literal notranslate"><span class="pre">shapes.txt</span></code>, adds an empty <code class="docutils literal notranslate"><span class="pre">shape_dist_traveled</span></code> column if
+absent.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>file</strong> – GTFS text file being processed.</p></li>
+<li><p><strong>df</strong> – Contents of <code class="docutils literal notranslate"><span class="pre">file</span></code>.</p></li>
+<li><p><strong>feed_dir</strong> – Feed directory, used to read the agency ID when required.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>The corrected feed table.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.transit_feed.nictd_cleaner">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_feed.</span></span><span class="sig-name descname"><span class="pre">nictd_cleaner</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pathlib.Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pandas.DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feed_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pandas.DataFrame</span></span></span><a class="headerlink" href="#tbmtools.core.transit_feed.nictd_cleaner" title="Link to this definition"></a></dt>
+<dd><p>Remove Northern Indiana trips that have no stop-time records.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>file</strong> – GTFS text file being processed.</p></li>
+<li><p><strong>df</strong> – Contents of <code class="docutils literal notranslate"><span class="pre">file</span></code>.</p></li>
+<li><p><strong>feed_dir</strong> – Feed directory containing <code class="docutils literal notranslate"><span class="pre">stop_times.txt</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p>The input table with trips absent from <code class="docutils literal notranslate"><span class="pre">stop_times.txt</span></code> removed</p></li>
+<li><p>when processing <code class="docutils literal notranslate"><span class="pre">trips.txt</span></code>; other tables are returned unchanged.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.transit_feed.clean">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_feed.</span></span><span class="sig-name descname"><span class="pre">clean</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feed_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pathlib.Path</span></span></span><a class="headerlink" href="#tbmtools.core.transit_feed.clean" title="Link to this definition"></a></dt>
+<dd><p>Clean GTFS files and write the agency-specific feed to disk.</p>
+<p>Reads text files from the input directory, skips files whose names
+contain <code class="docutils literal notranslate"><span class="pre">'license'</span></code>, and applies the cleaner for the detected
+agency where one is defined. Cleaned files are written under a
+subdirectory named for the agency.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>feed_dir</strong> – Directory containing the source GTFS files, including
+<code class="docutils literal notranslate"><span class="pre">agency.txt</span></code>.</p></li>
+<li><p><strong>out_dir</strong> – Parent directory for the cleaned feed output.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Path to the agency-named directory containing the cleaned files.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.transit_feed.clean_feeds">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_feed.</span></span><span class="sig-name descname"><span class="pre">clean_feeds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feed_zips</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">pathlib.Path</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">pathlib.Path</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#tbmtools.core.transit_feed.clean_feeds" title="Link to this definition"></a></dt>
+<dd><p>Extract and clean GTFS feed archives.</p>
+<p>Each archive is extracted under the configured raw-feed directory.
+If the extracted files are nested in a subdirectory, they are moved
+up one level before the feed is cleaned.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>feed_zips</strong> – Paths to GTFS ZIP archives.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Paths to the cleaned feed directories, in input order.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.transit_feed.get_seasonal_routes">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_feed.</span></span><span class="sig-name descname"><span class="pre">get_seasonal_routes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feed_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#tbmtools.core.transit_feed.get_seasonal_routes" title="Link to this definition"></a></dt>
+<dd><p>Return configured seasonal CTA or Pace route IDs.</p>
+<p>Seasonal route short names are matched against agency-specific
+configuration values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>feed_dir</strong> – Directory containing the feed’s <code class="docutils literal notranslate"><span class="pre">agency.txt</span></code> and
+<code class="docutils literal notranslate"><span class="pre">routes.txt</span></code> files.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><em>IDs of routes whose short names are configured as seasonal.</em></p></li>
+<li><p><em>Returns an empty list for agencies other than CTA and Pace or when</em></p></li>
+<li><p><em>there are no matches.</em></p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.transit_feed.get_local_routes">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_feed.</span></span><span class="sig-name descname"><span class="pre">get_local_routes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feed_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#tbmtools.core.transit_feed.get_local_routes" title="Link to this definition"></a></dt>
+<dd><p>Return Pace local, shuttle, circulator, and trolley route IDs.</p>
+<p>Seasonal routes are excluded from the result.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>feed_dir</strong> – Directory containing the Pace feed’s <code class="docutils literal notranslate"><span class="pre">agency.txt</span></code> and
+<code class="docutils literal notranslate"><span class="pre">routes.txt</span></code> files.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>IDs of matching non-seasonal Pace routes.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.transit_feed.get_express_routes">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_feed.</span></span><span class="sig-name descname"><span class="pre">get_express_routes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feed_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#tbmtools.core.transit_feed.get_express_routes" title="Link to this definition"></a></dt>
+<dd><p>Return configured or name-matched CTA and Pace express route IDs.</p>
+<p>Seasonal routes are excluded. CTA routes are matched by express-like
+long names or configured short names; Pace routes are matched by
+express, Pulse, or limited long names or configured short names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>feed_dir</strong> – Directory containing the feed’s <code class="docutils literal notranslate"><span class="pre">agency.txt</span></code> and
+<code class="docutils literal notranslate"><span class="pre">routes.txt</span></code> files.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>IDs of matching non-seasonal routes.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.transit_feed.get_regular_routes">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_feed.</span></span><span class="sig-name descname"><span class="pre">get_regular_routes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feed_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#tbmtools.core.transit_feed.get_regular_routes" title="Link to this definition"></a></dt>
+<dd><p>Return route IDs not classified as seasonal, express, or local.</p>
+<p>For Pace, local routes are also excluded. For other agencies, only
+seasonal and express classifications are excluded.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>feed_dir</strong> – Directory containing the feed’s <code class="docutils literal notranslate"><span class="pre">agency.txt</span></code> and
+<code class="docutils literal notranslate"><span class="pre">routes.txt</span></code> files.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>IDs of routes not included in the applicable special-route groups.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.transit_feed.load">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_feed.</span></span><span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feed_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">date</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scenario</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trip_aggregation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#tbmtools.core.transit_feed.load" title="Link to this definition"></a></dt>
+<dd><p>Import a GTFS feed into an Emme scenario.</p>
+<p>Selects route types, route IDs, and vehicle representations
+according to the feed agency and configured modes. Imports each
+available agency mode for the requested service date, using either
+trip aggregation or schedule import. The configured Modeller
+connection and schema must be available before calling this
+function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>feed_dir</strong> – Directory containing the GTFS feed files.</p></li>
+<li><p><strong>date</strong> – Service date to import.</p></li>
+<li><p><strong>scenario</strong> – Scenario into which transit service is imported.</p></li>
+<li><p><strong>trip_aggregation</strong> – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, import trips using headway aggregation and split
+times; otherwise, import the schedule without trip aggregation.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>KeyError</strong> – If the agency name has no entry in <a class="reference internal" href="#tbmtools.core.transit_feed.agency_modes" title="tbmtools.core.transit_feed.agency_modes"><code class="xref py py-data docutils literal notranslate"><span class="pre">agency_modes</span></code></a>.</p></li>
+<li><p><strong>ValueError</strong> – If an agency or mode is not handled by the import configuration.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.transit_feed.load_feeds">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_feed.</span></span><span class="sig-name descname"><span class="pre">load_feeds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cleaned_feeds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">date</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scenario</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trip_aggregation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#tbmtools.core.transit_feed.load_feeds" title="Link to this definition"></a></dt>
+<dd><p>Load cleaned GTFS feeds into an Emme scenario.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cleaned_feeds</strong> – Paths to cleaned GTFS feed directories.</p></li>
+<li><p><strong>date</strong> – Service date used when importing the feeds.</p></li>
+<li><p><strong>scenario</strong> – Scenario into which the transit service is loaded.</p></li>
+<li><p><strong>trip_aggregation</strong> – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, import identical trips as aggregated transit lines.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../gtfs_scenario/index.html" class="btn btn-neutral float-left" title="tbmtools.core.gtfs_scenario" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../transit_tables/index.html" class="btn btn-neutral float-right" title="tbmtools.core.transit_tables" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, CMAP.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

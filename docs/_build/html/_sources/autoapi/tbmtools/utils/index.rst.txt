@@ -1,0 +1,136 @@
+tbmtools.utils
+==============
+
+.. py:module:: tbmtools.utils
+
+.. autoapi-nested-parse::
+
+   Utility functions for trip-based model data tasks.
+
+   The module provides environment setup, Emme network calculations,
+   transit matrix processing, file compression, and configuration loading
+   helpers.
+
+
+
+
+
+Module Contents
+---------------
+
+.. py:function:: calculate_vadt(create_attrib: Any, net_calc: Any, scenario: Any, p: int) -> None
+
+   Calculate vehicle average daily traffic for a scenario.
+
+   :param create_attrib: Modeller tool used to create an extra link attribute.
+   :param net_calc: Modeller tool used to perform network calculations.
+   :param scenario: Emme scenario containing the network on which VADT is
+                    calculated.
+   :param p: Time-of-day period identifier used in the attribute description.
+
+   :returns: * This function updates the scenario network by adding the ``@vadt``
+             * *extra attribute and computing its values.*
+
+
+.. py:function:: modify_env() -> dict[str, str]
+
+   Return a copy of the environment without ``PYTHONHOME``.
+
+   :rtype: A copy of the process environment suitable for Conda subprocesses.
+
+
+.. py:function:: clone_proenv(clone_prefix: str | pathlib.Path) -> None
+
+   Clone the ArcGIS Pro Conda environment.
+
+   :param clone_prefix: Directory in which to create the cloned environment.
+
+
+.. py:function:: verify_proenv(env_name: str) -> pathlib.Path
+
+   Verify a Conda environment and return its Python executable.
+
+   :param env_name: Name of the Conda environment.
+
+   :rtype: Path to the environment's Python executable.
+
+
+.. py:function:: install_tbmtools(python_exe: str | pathlib.Path) -> None
+
+   Install the tbmtools package in a Python environment.
+
+   :param python_exe: Path to the Python executable in the target environment.
+
+
+.. py:function:: verify_env(env_name: str) -> None
+
+   Ensure the transit-processing environment is ready to use.
+
+   The environment is cloned from ArcGIS Pro if it does not already
+   exist, then the ``tbmtools`` package is installed in it.
+
+   :param env_name: Name of the Conda environment to verify and prepare.
+
+
+.. py:function:: conda_env(env_name: str, command: list[str], args: list[str] | None = None, cwd: str | pathlib.Path | None = None) -> None
+
+   Run a command in a named Conda environment.
+
+   :param env_name: Name of the Conda environment.
+   :param command: Executable command and arguments to run.
+   :param args: Optional additional command arguments.
+   :param cwd: Optional working directory for the subprocess.
+
+
+.. py:function:: compress(out_file_name: str | pathlib.Path, source_path: str | pathlib.Path, out_dir: pathlib.Path) -> pathlib.Path
+
+   Compress a file or directory into a ZIP archive.
+
+   :param out_file_name: Name of the destination ZIP file.
+   :param source_path: Path to the file or directory to compress.
+   :param out_dir: Directory where the ZIP file will be written.
+
+   :rtype: Path to the created ZIP archive.
+
+
+.. py:function:: copy_prods_attrs(proj_dir: pathlib.Path, out_dir: pathlib.Path) -> pathlib.Path
+
+   Copy production and attraction tables into an output directory.
+
+   :param proj_dir: Project directory containing the production/attraction table
+                    files.
+   :param out_dir: Directory where the copied tables will be written.
+
+   :returns: * *Path to the directory containing the copied production and*
+             * *attraction tables.*
+
+
+.. py:function:: flag_disconnected_transit_ods(skim_matrix_ids: dict[str, dict[str, Any]], scenario_code: int | str, modeller: Any) -> None
+
+   Flag transit skim O-D pairs that are not connected by transit.
+
+   :param skim_matrix_ids: Dictionary of skim matrix IDs grouped by transit period,
+                           e.g. {'peak': {...}, 'off-peak': {...}}. Each group must include
+                           'in-vehicle minutes' and other skim matrix identifiers.
+   :param scenario_code: Scenario year code used to select the daily scenario
+                         (`"{scenario_code}29"`).
+   :param modeller: Modeller instance used to construct the matrix calculation tool.
+
+   :returns: * *The function updates skim matrices in the specified scenario by*
+             * assigning a flag value of ``9999`` for disconnected transit O-D
+             * *pairs.*
+
+
+.. py:function:: load_config(file: str | pathlib.Path, proj_dir: pathlib.Path) -> dict[str, Any]
+
+   Load model configuration values from YAML files.
+
+   :param file: Path to the YAML configuration file to load.
+   :param proj_dir: Path to the Emme project directory containing
+                    `Database/batch_file.yaml`.
+
+   :returns: * *Configuration dictionary containing values from*
+             * ``Database/batch_file.yaml`` and the supplied YAML file, with
+             * ``scenario_code`` and ``model_version`` added from the batch file.
+
+

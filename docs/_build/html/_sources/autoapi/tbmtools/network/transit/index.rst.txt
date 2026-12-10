@@ -1,0 +1,85 @@
+tbmtools.network.transit
+========================
+
+.. py:module:: tbmtools.network.transit
+
+.. autoapi-nested-parse::
+
+   Export transit network data and attributes from Emme scenarios.
+
+   This module provides utilities for exporting transit networks, itineraries,
+   and related attributes to transaction files and shapefiles for peak and
+   off-peak periods.
+
+
+
+
+
+Module Contents
+---------------
+
+.. py:function:: export_all(out_dir, scenario_code, modeller)
+
+   Export transit networks, itineraries, and attributes for peak and
+   off-peak periods. Neworks are exported to both transaction file and
+   shapefile formats.
+
+   :param out_dir: Path to the root output directory where `networks/transit` will
+                   be created.
+   :type out_dir: str or pathlib.Path
+   :param scenario_code: Scenario year code used to select the transit scenarios.
+   :type scenario_code: int
+   :param modeller: Modeller instance used to construct Emme export tools.
+   :type modeller: inro.modeller.Modeller
+
+   :returns: A tuple containing the transit transaction export directory
+             followed by any generated shapefile directories.
+   :rtype: tuple[pathlib.Path, ...]
+
+
+.. py:function:: export_shapefiles_tod(net_to_shp, transit_dir, f_tag, s, scenario_code)
+
+   Export a transit network to shapefile format.
+
+   :param net_to_shp: Modeller tool used to export a network as shapefiles.
+   :type net_to_shp: callable
+   :param transit_dir: Output directory where the `transit_{f_tag}-{scenario_code}`
+                       shapefile directory will be created.
+   :type transit_dir: str or pathlib.Path
+   :param f_tag: Transit period file tag used in the exported directory name.
+   :type f_tag: str
+   :param s: Emme scenario object containing the transit network to export.
+   :type s: inro.emme.scenario.Scenario
+   :param scenario_code: Scenario year code used in the exported directory name.
+   :type scenario_code: int
+
+   :returns: Path to the created shapefile export directory.
+   :rtype: pathlib.Path
+
+
+.. py:function:: export_transaction_files_tod(export_basenet, export_lines, net_calc, transit_dir, f_tag, s)
+
+   Export a transit network, its itineraries, and link attributes to
+   transaction files.
+
+   :param export_basenet: Modeller tool used to export the base transit network
+                          transaction file.
+   :type export_basenet: callable
+   :param export_lines: Modeller tool used to export transit itinerary transaction
+                        files.
+   :type export_lines: callable
+   :param net_calc: Modeller tool used to compute transit link attributes and return
+                    the calculation report.
+   :type net_calc: callable
+   :param transit_dir: Output directory where `network_{f_tag}.txt`,
+                       `itins_{f_tag}.txt`, and `attribs_{f_tag}.txt` will be written.
+   :type transit_dir: str or pathlib.Path
+   :param f_tag: Transit period file tag used to name the exported files.
+   :type f_tag: str
+   :param s: Emme scenario object containing the transit network and
+             itinerary data.
+   :type s: inro.emme.scenario.Scenario
+
+   :rtype: None
+
+

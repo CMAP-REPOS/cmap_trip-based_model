@@ -1,0 +1,220 @@
+tbmtools.core.transit_feed
+==========================
+
+.. py:module:: tbmtools.core.transit_feed
+
+.. autoapi-nested-parse::
+
+   Read, clean, classify, and import transit agency GTFS feeds.
+
+   The module extracts feed information, applies agency-specific
+   corrections, classifies routes by service type, and imports cleaned
+   feeds into an Emme scenario through the configured Modeller connection.
+
+
+
+
+
+
+
+Module Contents
+---------------
+
+.. py:data:: agency_modes
+
+.. py:data:: logger
+
+.. py:function:: get_agency_id(feed_dir: str | pathlib.Path) -> str
+
+   Return the agency ID declared by a GTFS feed.
+
+   :param feed_dir: Directory containing the feed's ``agency.txt`` file.
+
+   :rtype: Value of the first row's ``agency_id`` field.
+
+
+.. py:function:: get_agency_name(feed_dir: str | pathlib.Path) -> str
+
+   Return the agency name declared by a GTFS feed.
+
+   :param feed_dir: Directory containing the feed's ``agency.txt`` file.
+
+   :rtype: Value of the first row's ``agency_name`` field.
+
+
+.. py:function:: get_route_ids(feed_dir: str | pathlib.Path) -> list[str]
+
+   Return all route IDs in a GTFS feed.
+
+   :param feed_dir: Directory containing the feed's ``routes.txt`` file.
+
+   :rtype: Route IDs from the ``route_id`` column.
+
+
+.. py:function:: get_route_short_name(feed_dir: str | pathlib.Path, route_id: str) -> str
+
+   Look up a route's short name by its route ID.
+
+   :param feed_dir: Directory containing the feed's ``routes.txt`` file.
+   :param route_id: ID of the route to look up.
+
+   :rtype: Short name for the matching route.
+
+
+.. py:function:: cta_cleaner(file: pathlib.Path, df: pandas.DataFrame, feed_dir: str | pathlib.Path) -> pandas.DataFrame
+
+   Apply Chicago Transit Authority-specific GTFS corrections.
+
+   Adds a missing ``agency_id`` column to ``agency.txt`` or
+   ``routes.txt``, and fills missing route short names with their route
+   IDs in ``routes.txt``.
+
+   :param file: GTFS text file being processed.
+   :param df: Contents of ``file``.
+   :param feed_dir: Feed directory, used to read the agency ID when required.
+
+   :rtype: The corrected feed table.
+
+
+.. py:function:: pace_cleaner(file: pathlib.Path, df: pandas.DataFrame, feed_dir: str | pathlib.Path) -> pandas.DataFrame
+
+   Apply Pace-specific GTFS corrections.
+
+   For ``routes.txt``, adds a missing agency ID and fills missing route
+   short names using the route ID prefix before the first hyphen. For
+   ``shapes.txt``, adds an empty ``shape_dist_traveled`` column if
+   absent.
+
+   :param file: GTFS text file being processed.
+   :param df: Contents of ``file``.
+   :param feed_dir: Feed directory, used to read the agency ID when required.
+
+   :rtype: The corrected feed table.
+
+
+.. py:function:: nictd_cleaner(file: pathlib.Path, df: pandas.DataFrame, feed_dir: str | pathlib.Path) -> pandas.DataFrame
+
+   Remove Northern Indiana trips that have no stop-time records.
+
+   :param file: GTFS text file being processed.
+   :param df: Contents of ``file``.
+   :param feed_dir: Feed directory containing ``stop_times.txt``.
+
+   :returns: * The input table with trips absent from ``stop_times.txt`` removed
+             * when processing ``trips.txt``; other tables are returned unchanged.
+
+
+.. py:function:: clean(feed_dir: str | pathlib.Path, out_dir: str | pathlib.Path) -> pathlib.Path
+
+   Clean GTFS files and write the agency-specific feed to disk.
+
+   Reads text files from the input directory, skips files whose names
+   contain ``'license'``, and applies the cleaner for the detected
+   agency where one is defined. Cleaned files are written under a
+   subdirectory named for the agency.
+
+   :param feed_dir: Directory containing the source GTFS files, including
+                    ``agency.txt``.
+   :param out_dir: Parent directory for the cleaned feed output.
+
+   :rtype: Path to the agency-named directory containing the cleaned files.
+
+
+.. py:function:: clean_feeds(feed_zips: Iterable[pathlib.Path]) -> list[pathlib.Path]
+
+   Extract and clean GTFS feed archives.
+
+   Each archive is extracted under the configured raw-feed directory.
+   If the extracted files are nested in a subdirectory, they are moved
+   up one level before the feed is cleaned.
+
+   :param feed_zips: Paths to GTFS ZIP archives.
+
+   :rtype: Paths to the cleaned feed directories, in input order.
+
+
+.. py:function:: get_seasonal_routes(feed_dir: str | pathlib.Path) -> list[str]
+
+   Return configured seasonal CTA or Pace route IDs.
+
+   Seasonal route short names are matched against agency-specific
+   configuration values.
+
+   :param feed_dir: Directory containing the feed's ``agency.txt`` and
+                    ``routes.txt`` files.
+
+   :returns: * *IDs of routes whose short names are configured as seasonal.*
+             * *Returns an empty list for agencies other than CTA and Pace or when*
+             * *there are no matches.*
+
+
+.. py:function:: get_local_routes(feed_dir: str | pathlib.Path) -> list[str]
+
+   Return Pace local, shuttle, circulator, and trolley route IDs.
+
+   Seasonal routes are excluded from the result.
+
+   :param feed_dir: Directory containing the Pace feed's ``agency.txt`` and
+                    ``routes.txt`` files.
+
+   :rtype: IDs of matching non-seasonal Pace routes.
+
+
+.. py:function:: get_express_routes(feed_dir: str | pathlib.Path) -> list[str]
+
+   Return configured or name-matched CTA and Pace express route IDs.
+
+   Seasonal routes are excluded. CTA routes are matched by express-like
+   long names or configured short names; Pace routes are matched by
+   express, Pulse, or limited long names or configured short names.
+
+   :param feed_dir: Directory containing the feed's ``agency.txt`` and
+                    ``routes.txt`` files.
+
+   :rtype: IDs of matching non-seasonal routes.
+
+
+.. py:function:: get_regular_routes(feed_dir: str | pathlib.Path) -> list[str]
+
+   Return route IDs not classified as seasonal, express, or local.
+
+   For Pace, local routes are also excluded. For other agencies, only
+   seasonal and express classifications are excluded.
+
+   :param feed_dir: Directory containing the feed's ``agency.txt`` and
+                    ``routes.txt`` files.
+
+   :rtype: IDs of routes not included in the applicable special-route groups.
+
+
+.. py:function:: load(feed_dir: str | pathlib.Path, date: str, scenario: Any, trip_aggregation: bool) -> None
+
+   Import a GTFS feed into an Emme scenario.
+
+   Selects route types, route IDs, and vehicle representations
+   according to the feed agency and configured modes. Imports each
+   available agency mode for the requested service date, using either
+   trip aggregation or schedule import. The configured Modeller
+   connection and schema must be available before calling this
+   function.
+
+   :param feed_dir: Directory containing the GTFS feed files.
+   :param date: Service date to import.
+   :param scenario: Scenario into which transit service is imported.
+   :param trip_aggregation: If ``True``, import trips using headway aggregation and split
+                            times; otherwise, import the schedule without trip aggregation.
+
+   :raises KeyError: If the agency name has no entry in :data:`agency_modes`.
+   :raises ValueError: If an agency or mode is not handled by the import configuration.
+
+
+.. py:function:: load_feeds(cleaned_feeds: Iterable[str | pathlib.Path], date: str, scenario: Any, trip_aggregation: bool) -> None
+
+   Load cleaned GTFS feeds into an Emme scenario.
+
+   :param cleaned_feeds: Paths to cleaned GTFS feed directories.
+   :param date: Service date used when importing the feeds.
+   :param scenario: Scenario into which the transit service is loaded.
+   :param trip_aggregation: If ``True``, import identical trips as aggregated transit lines.
+
+

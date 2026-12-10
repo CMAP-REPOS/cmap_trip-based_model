@@ -1,0 +1,143 @@
+tbmtools.core.verification
+==========================
+
+.. py:module:: tbmtools.core.verification
+
+.. autoapi-nested-parse::
+
+   Measure agreement between Emme transit networks and GTFS routes.
+
+   The module uses ArcPy to select network transit lines and segments,
+   match them to GTFS feed routes, and measure route precision across
+   distance thresholds. Measurements can be distributed across worker
+   processes.
+
+
+
+
+
+Module Contents
+---------------
+
+.. py:function:: sql_text(value: object) -> str
+
+   Quote a value for use as a SQL string literal.
+
+   Single quotes in the value are escaped by doubling them.
+
+   :param value: Value to convert to a SQL string literal.
+
+   :rtype: The stringified value enclosed in single quotes and SQL-escaped.
+
+
+.. py:function:: select_network_lines(tlines: str, agency_name: str, route_id: str) -> str
+
+   Create a feature layer for a network route.
+
+   Selects transit lines matching the agency name and a route-name
+   prefix based on ``route_id``.
+
+   :param tlines: Transit-line feature class or layer.
+   :param agency_name: Agency name to match.
+   :param route_id: Route ID used to match the beginning of the network route name.
+
+   :rtype: Name of the selected transit-line feature layer.
+
+   :raises ValueError: If no network transit line matches the agency and route.
+
+
+.. py:function:: select_network_segments(tsegs: str, tline_sel: str) -> str
+
+   Create a feature layer for segments belonging to selected lines.
+
+   :param tsegs: Transit-segment feature class or layer.
+   :param tline_sel: Selected transit-line layer whose IDs determine the segments.
+
+   :rtype: Name of the transit-segment feature layer.
+
+
+.. py:function:: select_feed_route(routes: str, route_id: str) -> str
+
+   Create a feature layer for a feed route ID.
+
+   :param routes: Feed-routes feature class or layer.
+   :param route_id: Route ID to select from the feed routes.
+
+   :rtype: Name of the selected feed-route feature layer.
+
+
+.. py:function:: measure_transit_line_accuracy(agency_name: str, route_id: str, tlines: str, tsegs: str, feed_routes: str, dist: int | float | str) -> tuple[Any, Any, float, float]
+
+   Measure transit segment proximity to a feed route at a distance.
+
+   Selects the network transit line and its segments, selects the
+   matching feed route, and identifies segments farther than ``dist``
+   from that route. The match percentage is the percentage of selected
+   network segments not identified as outliers. Outlier service miles
+   are computed from the selected outlier segment geometry lengths.
+
+   :param agency_name: Agency name associated with the network route.
+   :param route_id: Route ID to compare.
+   :param tlines: Transit-line feature class or layer.
+   :param tsegs: Transit-segment feature class or layer.
+   :param feed_routes: Feed-routes feature class or layer.
+   :param dist: Search distance passed to ArcPy for the spatial selection.
+
+   :returns: * *tseg_outlier_sel* -- ArcPy selection of transit segments outside the distance
+               threshold.
+             * *route_sel* -- ArcPy feature layer for the matching feed route.
+             * *tseg_match_pct* -- Percentage of selected transit segments within the distance
+               threshold.
+             * *outlier_srvcmi* -- Total outlier segment geometry length in miles.
+
+   :raises Exception: If ArcPy fails while selecting outlier segments by location.
+   :raises ValueError: If the network route cannot be found.
+
+
+.. py:function:: measure_transit_line_precision(agency_name: str, route_id: str, tlines: str, tsegs: str, feed_routes: str, gdb: str) -> dict[str, str | int | float]
+
+   Measure route match percentage across distance thresholds.
+
+   Tests distances of 12, 24, 48, 83, and 165 feet, stopping early if
+   all transit segments match. It returns the result for the final
+   tested distance.
+
+   :param agency_name: Agency name associated with the network route.
+   :param route_id: Route ID to compare.
+   :param tlines: Transit-line feature class to load into a layer.
+   :param tsegs: Transit-segment feature class to load into a layer.
+   :param feed_routes: Feed-routes feature class to load into a layer.
+   :param gdb: Geodatabase used as the ArcPy workspace.
+
+   :returns: * *Measurements for the last tested threshold, with keys*
+             * ``agency_name``, ``route_id``, ``dist``, ``tseg_match_pct``, and
+             * ``outlier_srvcmi``.
+
+   :raises Exception: If a worker cannot create a feature layer or an ArcPy selection
+       fails.
+   :raises ValueError: If the requested network route cannot be found.
+
+
+.. py:function:: measure_transit_line_precision_wrapper(job: tuple[str, str, str, str, str, str]) -> dict[str, str | int | float]
+
+   Run transit-line precision measurement for one job tuple.
+
+   :param job: Arguments passed to the precision measurement function.
+
+   :rtype: The precision measurements for the job.
+
+
+.. py:function:: verify_transit_lines(jobs: collections.abc.Sequence[tuple[str, str, str, str, str, str]]) -> list[dict[str, str | int | float]]
+
+   Measure transit line precision for a collection of jobs.
+
+   Creates a multiprocessing pool and runs the precision measurement
+   function for every job.
+
+   :param jobs: Precision measurement arguments containing ``agency_name``,
+                ``route_id``, transit-line feature class, transit-segment
+                feature class, feed-routes feature class, and geodatabase.
+
+   :rtype: Per-job precision measurements in input order.
+
+

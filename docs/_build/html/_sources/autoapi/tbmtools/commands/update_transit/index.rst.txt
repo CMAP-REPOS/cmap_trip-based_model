@@ -1,0 +1,63 @@
+tbmtools.commands.update_transit
+================================
+
+.. py:module:: tbmtools.commands.update_transit
+
+.. autoapi-nested-parse::
+
+   Prepare and run the ``update-transit`` command.
+
+   This command runs the transit network update pipeline. It prepares the
+   configured GTFS feeds, creates and loads a transit-network scenario in
+   Emme, verifies the resulting network, and exports transit data tables.
+
+   .. rubric:: Examples
+
+   Run the transit update::
+
+       tbmtools update-transit
+
+   Aggregate identical trips before exporting::
+
+       tbmtools update-transit --trip-aggregation
+
+
+
+
+
+Module Contents
+---------------
+
+.. py:function:: run(args: argparse.Namespace) -> None
+
+   Run the complete transit network update pipeline.
+
+   The pipeline prepares the transit-processing environment, extracts
+   the rail network, cleans the configured GTFS feeds, creates and
+   configures a GTFS scenario, loads the feeds, verifies the network,
+   and exports transit tables.
+
+   :param args: Parsed command-line arguments. The ``trip_aggregation``
+                attribute indicates whether identical trips should be
+                aggregated.
+
+   .. rubric:: Notes
+
+   Progress and pipeline completion messages are written to the
+   console and to ``update_transit.log`` in the project's ``Scripts``
+   directory.
+
+
+.. py:function:: register(subparsers: argparse._SubParsersAction) -> None
+
+   Register the ``update-transit`` subcommand and its arguments.
+
+   :param subparsers: Argument-parser subparsers collection to which the command will
+                      be added.
+
+   .. rubric:: Notes
+
+   The parser sets ``run`` as the command callback and adds the
+   ``--trip-aggregation`` option.
+
+

@@ -1,0 +1,26 @@
+tbmtools.core
+=============
+
+.. py:module:: tbmtools.core
+
+.. autoapi-nested-parse::
+
+   Core modules for transit-network updates and verification.
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /autoapi/tbmtools/core/config/index
+   /autoapi/tbmtools/core/extract_rail_network/index
+   /autoapi/tbmtools/core/gtfs_scenario/index
+   /autoapi/tbmtools/core/transit_feed/index
+   /autoapi/tbmtools/core/transit_tables/index
+   /autoapi/tbmtools/core/verification/index
+   /autoapi/tbmtools/core/verify_transit_network/index
+
+

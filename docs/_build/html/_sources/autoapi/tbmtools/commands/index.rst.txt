@@ -1,0 +1,20 @@
+tbmtools.commands
+=================
+
+.. py:module:: tbmtools.commands
+
+.. autoapi-nested-parse::
+
+   Commands available through the ``tbmtools`` CLI.
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /autoapi/tbmtools/commands/update_transit/index
+
+

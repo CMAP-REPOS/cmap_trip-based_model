@@ -1,0 +1,17 @@
+tbmtools.matrix
+===============
+
+.. py:module:: tbmtools.matrix
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /autoapi/tbmtools/matrix/person_trip/index
+   /autoapi/tbmtools/matrix/skim/index
+   /autoapi/tbmtools/matrix/vehicle_trip/index
+
+

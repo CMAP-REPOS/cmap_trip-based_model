@@ -1,0 +1,70 @@
+tbmtools.matrix.skim
+====================
+
+.. py:module:: tbmtools.matrix.skim
+
+.. autoapi-nested-parse::
+
+   Export highway and transit skim matrices from Emme model outputs.
+
+   This module provides helpers for exporting travel time, distance, and transit
+   skim matrices to CSV files for downstream analysis and reporting.
+
+
+
+
+
+Module Contents
+---------------
+
+.. py:function:: export_highway(out_dir, scenario_code, modeller)
+
+   Export highway time and distance skim matrices from an emmebank to
+   CSVs.
+
+   :param out_dir: Root output directory where the `skims/` subdirectory will be created.
+   :type out_dir: str or pathlib.Path
+   :param scenario_code: Scenario year code used to select the daily Emme scenario (exported
+                         from the scenario identified as `"{scenario_code}29"`).
+   :type scenario_code: int
+   :param modeller: Modeller instance used to construct the matrix export tool.
+   :type modeller: inro.modeller.Modeller
+
+   :returns: Path to the created `skims/` directory containing exported highway
+             skim CSV files.
+   :rtype: pathlib.Path
+
+   .. rubric:: Notes
+
+   This function exports AM and MD highway skim matrices:
+   - AM: time=`mf44`, distance=`mf45`
+   - MD: time=`mf46`, distance=`mf47`
+
+   The export is performed via the modeller tool
+   `inro.emme.data.matrix.export_matrix_to_csv`.
+
+
+.. py:function:: export_transit(out_dir, scenario_code, modeller)
+
+   Export peak and off-peak transit skim matrices from an emmebank to
+   CSV files.
+
+   :param out_dir: Root output directory where the `skims/` subdirectory is created.
+   :type out_dir: str or pathlib.Path
+   :param scenario_code: Scenario year code used to select the daily Emme scenario
+                         (`{scenario_code}29`).
+   :type scenario_code: int
+   :param modeller: Modeller instance used to construct the matrix export tool.
+   :type modeller: inro.modeller.Modeller
+
+   :returns: Path to the created `skims/` directory containing exported transit
+             skim CSV files.
+   :rtype: pathlib.Path
+
+   .. rubric:: Notes
+
+   The function flags disconnected transit O-Ds before exporting skim
+   matrices for both peak and off-peak periods using the modeller tool
+   `inro.emme.data.matrix.export_matrix_to_csv`.
+
+

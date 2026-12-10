@@ -1,0 +1,292 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tbmtools.project &mdash; CMAP Trip-Based Travel Demand Model 26.4.22 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=08cf57ab"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="tbmtools.utils" href="../utils/index.html" />
+    <link rel="prev" title="tbmtools.network.transit" href="../network/transit/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            CMAP Trip-Based Travel Demand Model
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Common tasks</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../pack.html">Packaging model data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../update.html">Updating transit networks</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Package reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">tbmtools</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../cli/index.html">tbmtools.cli</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../commands/index.html">tbmtools.commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../core/index.html">tbmtools.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../data/index.html">tbmtools.data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../data_package/index.html">tbmtools.data_package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../matrix/index.html">tbmtools.matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../network/index.html">tbmtools.network</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">tbmtools.project</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#module-contents">Module Contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../utils/index.html">tbmtools.utils</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">CMAP Trip-Based Travel Demand Model</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">tbmtools</a></li>
+      <li class="breadcrumb-item active">tbmtools.project</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/autoapi/tbmtools/project/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-tbmtools.project">
+<span id="tbmtools-project"></span><h1>tbmtools.project<a class="headerlink" href="#module-tbmtools.project" title="Link to this heading"></a></h1>
+<p>Utilities for working with Emme projects and Modeller.</p>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="tbmtools.project.Project">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tbmtools.project.</span></span><span class="sig-name descname"><span class="pre">Project</span></span><a class="reference internal" href="../../../_modules/tbmtools/project.html#Project"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tbmtools.project.Project" title="Link to this definition"></a></dt>
+<dd><p>Represent an Emme project and its Modeller tools.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.project.Project.dir">
+<span class="sig-name descname"><span class="pre">dir</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span><a class="headerlink" href="#tbmtools.project.Project.dir" title="Link to this definition"></a></dt>
+<dd><p>Path to the Emme project directory. The default is the current
+working directory.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.project.Project.db_dir">
+<span class="sig-name descname"><span class="pre">db_dir</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span><a class="headerlink" href="#tbmtools.project.Project.db_dir" title="Link to this definition"></a></dt>
+<dd><p>Path to the project’s <code class="docutils literal notranslate"><span class="pre">Database</span></code> directory.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.project.Project.modeller">
+<span class="sig-name descname"><span class="pre">modeller</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#tbmtools.project.Project.modeller" title="Link to this definition"></a></dt>
+<dd><p>Modeller instance connected to the Emme project.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.project.Project.copy_scenario">
+<span class="sig-name descname"><span class="pre">copy_scenario</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#tbmtools.project.Project.copy_scenario" title="Link to this definition"></a></dt>
+<dd><p>Modeller tool for copying a scenario.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.project.Project.create_extra_attribute">
+<span class="sig-name descname"><span class="pre">create_extra_attribute</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#tbmtools.project.Project.create_extra_attribute" title="Link to this definition"></a></dt>
+<dd><p>Modeller tool for creating extra attributes.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.project.Project.network_calculator">
+<span class="sig-name descname"><span class="pre">network_calculator</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#tbmtools.project.Project.network_calculator" title="Link to this definition"></a></dt>
+<dd><p>Modeller tool for network calculations.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.project.Project.export_transit_lines">
+<span class="sig-name descname"><span class="pre">export_transit_lines</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#tbmtools.project.Project.export_transit_lines" title="Link to this definition"></a></dt>
+<dd><p>Modeller tool for exporting transit lines.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.project.Project.mode_transaction">
+<span class="sig-name descname"><span class="pre">mode_transaction</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#tbmtools.project.Project.mode_transaction" title="Link to this definition"></a></dt>
+<dd><p>Modeller tool for applying mode transactions.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.project.Project.base_network_transaction">
+<span class="sig-name descname"><span class="pre">base_network_transaction</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#tbmtools.project.Project.base_network_transaction" title="Link to this definition"></a></dt>
+<dd><p>Modeller tool for applying base-network transactions.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.project.Project.link_shape_transaction">
+<span class="sig-name descname"><span class="pre">link_shape_transaction</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#tbmtools.project.Project.link_shape_transaction" title="Link to this definition"></a></dt>
+<dd><p>Modeller tool for applying link-shape transactions.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.project.Project.turn_transaction">
+<span class="sig-name descname"><span class="pre">turn_transaction</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#tbmtools.project.Project.turn_transaction" title="Link to this definition"></a></dt>
+<dd><p>Modeller tool for applying turn transactions.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.project.Project.vehicle_transaction">
+<span class="sig-name descname"><span class="pre">vehicle_transaction</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#tbmtools.project.Project.vehicle_transaction" title="Link to this definition"></a></dt>
+<dd><p>Modeller tool for applying transit-vehicle transactions.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.project.Project.create_network_field">
+<span class="sig-name descname"><span class="pre">create_network_field</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#tbmtools.project.Project.create_network_field" title="Link to this definition"></a></dt>
+<dd><p>Modeller tool for creating network fields.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.project.Project.change_database_dimensions">
+<span class="sig-name descname"><span class="pre">change_database_dimensions</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#tbmtools.project.Project.change_database_dimensions" title="Link to this definition"></a></dt>
+<dd><p>Modeller tool for changing database dimensions.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.project.Project.export_network_as_shapefile">
+<span class="sig-name descname"><span class="pre">export_network_as_shapefile</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#tbmtools.project.Project.export_network_as_shapefile" title="Link to this definition"></a></dt>
+<dd><p>Modeller tool for exporting a network as shapefiles.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.project.Project.import_from_gtfs">
+<span class="sig-name descname"><span class="pre">import_from_gtfs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#tbmtools.project.Project.import_from_gtfs" title="Link to this definition"></a></dt>
+<dd><p>Modeller tool for importing GTFS data.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.project.Project.import_schedule_from_gtfs">
+<span class="sig-name descname"><span class="pre">import_schedule_from_gtfs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#tbmtools.project.Project.import_schedule_from_gtfs" title="Link to this definition"></a></dt>
+<dd><p>Modeller tool for importing a GTFS schedule.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tbmtools.project.Project.create_scenario">
+<span class="sig-name descname"><span class="pre">create_scenario</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#tbmtools.project.Project.create_scenario" title="Link to this definition"></a></dt>
+<dd><p>Modeller tool for creating scenarios.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tbmtools.project.Project.init_modeller">
+<span class="sig-name descname"><span class="pre">init_modeller</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/tbmtools/project.html#Project.init_modeller"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tbmtools.project.Project.init_modeller" title="Link to this definition"></a></dt>
+<dd><p>Initialize Modeller and connect it to the Emme project.</p>
+<p>This method connects to the project directory configured on the
+instance and stores the resulting Modeller instance in
+<code class="docutils literal notranslate"><span class="pre">modeller</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tbmtools.project.Project.init_tools">
+<span class="sig-name descname"><span class="pre">init_tools</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/tbmtools/project.html#Project.init_tools"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tbmtools.project.Project.init_tools" title="Link to this definition"></a></dt>
+<dd><p>Initialize and cache the project’s Modeller tools.</p>
+<p>Each tool is retrieved from <code class="docutils literal notranslate"><span class="pre">modeller</span></code> and stored on this
+instance for use by other package modules.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.project.connect">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.project.</span></span><span class="sig-name descname"><span class="pre">connect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="reference internal" href="../../../_modules/tbmtools/project.html#connect"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tbmtools.project.connect" title="Link to this definition"></a></dt>
+<dd><p>Connect to an Emme project.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> – Path to an Emme project file or project directory. When a
+directory is provided, the first Emme project file found
+recursively is used.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>A Modeller instance connected to the Emme project.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="tbmtools.project.project">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.project.</span></span><span class="sig-name descname"><span class="pre">project</span></span><a class="headerlink" href="#tbmtools.project.project" title="Link to this definition"></a></dt>
+<dd><p>Default <a class="reference internal" href="#tbmtools.project.Project" title="tbmtools.project.Project"><code class="xref py py-class docutils literal notranslate"><span class="pre">Project</span></code></a> instance for the current working
+directory.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../network/transit/index.html" class="btn btn-neutral float-left" title="tbmtools.network.transit" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../utils/index.html" class="btn btn-neutral float-right" title="tbmtools.utils" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, CMAP.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
