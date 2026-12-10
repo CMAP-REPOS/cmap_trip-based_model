@@ -1,0 +1,48 @@
+[feeds]
+
+# Paths to each ZIP.
+cta = 'M:\proj1\nrf\Dev\Transit Network\20260729\cta_20260708.zip'
+metra = 'M:\proj1\nrf\Dev\Transit Network\20260729\metra_20260716.zip'
+pace = 'M:\proj1\nrf\Dev\Transit Network\20260729\pace_20260526.zip'
+nictd = 'M:\proj1\nrf\Dev\Transit Network\20260729\nictd_20260423.zip'
+
+# Service date (YYYYMMDD) to represent as transit lines and segments.
+# Date must be included in all feeds.
+date = "20260729"
+
+
+["base network"]
+
+# Year of rail links and nodes.
+year = 2026
+
+# Path to MRN GDB with rail links and nodes.
+mrn = 'M:\proj1\nrf\Dev\Transit Network\20260729\mrn_c26q2.gdb'
+
+# Paths to highway network transaction files.
+highway.nodes = 'M:\proj1\nrf\Conformity\c26q2\highway\200\20000.n1'
+highway.links = 'M:\proj1\nrf\Conformity\c26q2\highway\200\20000.l1'
+
+# Paths to transit mode and vehicle transaction files.
+transit.modes = 'M:\proj1\nrf\Conformity\c26q2\transit\tranmodes.txt'
+transit.vehicles = 'M:\proj1\nrf\Conformity\c26q2\transit\transveh.txt'
+
+# Path to link shape transaction file.
+"link shape" = 'M:\proj1\nrf\Conformity\c26q2\linkshape\linkshape_200.in'
+
+# Correction for MRN topology errors affecting spatial filtering.
+"missing rail links" = [ [39008, 32068], [49007, 49006] ]  # ANODE, BNODE
+
+
+[calibration]
+
+# Seasonal or special event bus routes (routes.route_short_name) that
+# do not operate year-round.
+seasonal.cta = [ "19", "130" ]
+seasonal.pace = [ 236, 475, 768, 769, 776 ]
+
+# Bus routes (routes.route_short_name) that need access to
+# freeways/expressways.
+express.cta = [ "28", "J14" ]
+express.pace = [ 604, 554, 360, 309, 318, 715, 568, 330, 379, 381, 313, 213,
+                 353 ]
