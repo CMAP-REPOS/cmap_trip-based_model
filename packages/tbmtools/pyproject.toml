@@ -5,8 +5,16 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tbmtools"
 version = "0.1.0"
-description = "Tools for trip-based model workflows"
-requires-python = ">=3.11"
+description = "Tools for executing common trip-based model tasks."
+requires-python = ">=3.11.6"
+dependencies = [
+    "geopandas>=1.1.4",
+    "jinja2",
+    "markdown",
+    "pandas~=2.0",
+    "pyyaml",
+    "tqdm"
+]
 
 [tool.setuptools]
 package-dir = {"" = "src"}

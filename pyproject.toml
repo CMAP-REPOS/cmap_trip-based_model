@@ -3,30 +3,55 @@ name = "cmap_trip-based_model"
 version = "26.4.22"
 requires-python = "==3.11.6"
 dependencies = [
-  "jinja2",
-  "markdown",
-  "myst-parser",
   "numpy~=1.0",
   "numexpr>=2.8.0,<2.8.5",
   "openpyxl",
   "pandas~=2.0",
   "pyarrow",
   "pyyaml",
-  "sphinx",
-  "sphinxcontrib-mermaid",
-  "sphinx_rtd_theme",
-  "tqdm",
-  "tbmtools",
-  "geopandas>=1.1.4",
+  "tbmtools"
 ]
 
 [tool.uv]
 package = false
 
+[tool.uv.sources]
+tbmtools = { workspace = true }
+
 [tool.uv.workspace]
-members = [
-    "src/tbmtools",
+members = ["packages/*"]
+
+[dependency-groups]
+dev = [
+    "myst-parser",
+    "ruff>=0.16.3",
+    "sphinx",
+    "sphinx-autoapi>=3.9.0",
+    "sphinxcontrib-mermaid",
+    "sphinx_rtd_theme"
 ]
 
-[tool.uv.sources]
-tbmtools = { workspace = true, editable = true }
+[tool.ruff]
+line-length = 99
+
+[tool.ruff.lint]
+select = [
+    "D",  # pydocstyle
+    "E501",  # pycodestyle line-too-long
+    "W505",  # pycodestyle doc-line-too-long
+]
+ignore = [
+    "D100",  # Missing docstring in public module (optional: remove if you want module headers)
+    "D104",  # Missing docstring in public package (allows empty __init__.py)
+    "D105",  # Missing docstring in magic method (__str__, __repr__, etc.)
+    "D107",  # Missing docstring in __init__ (put args in the class docstring instead)
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 72
+
+[tool.ruff.lint.per-file-ignores]
+"packages/tbmtools/tests/*" = ["D"] # Never require docstrings in unit tests
