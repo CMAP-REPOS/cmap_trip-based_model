@@ -1,0 +1,322 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tbmtools.core.verification &mdash; CMAP Trip-Based Travel Demand Model 26.4.22 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=08cf57ab"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="tbmtools.core.verify_transit_network" href="../verify_transit_network/index.html" />
+    <link rel="prev" title="tbmtools.core.transit_tables" href="../transit_tables/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            CMAP Trip-Based Travel Demand Model
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Common tasks</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../pack.html">Packaging model data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../update.html">Updating transit networks</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Package reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">tbmtools</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../cli/index.html">tbmtools.cli</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../commands/index.html">tbmtools.commands</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../index.html">tbmtools.core</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html#submodules">Submodules</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/index.html">tbmtools.data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data_package/index.html">tbmtools.data_package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../matrix/index.html">tbmtools.matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../network/index.html">tbmtools.network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../project/index.html">tbmtools.project</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../utils/index.html">tbmtools.utils</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">CMAP Trip-Based Travel Demand Model</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">tbmtools</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">tbmtools.core</a></li>
+      <li class="breadcrumb-item active">tbmtools.core.verification</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/autoapi/tbmtools/core/verification/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-tbmtools.core.verification">
+<span id="tbmtools-core-verification"></span><h1>tbmtools.core.verification<a class="headerlink" href="#module-tbmtools.core.verification" title="Link to this heading"></a></h1>
+<p>Measure agreement between Emme transit networks and GTFS routes.</p>
+<p>The module uses ArcPy to select network transit lines and segments,
+match them to GTFS feed routes, and measure route precision across
+distance thresholds. Measurements can be distributed across worker
+processes.</p>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.verification.sql_text">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.verification.</span></span><span class="sig-name descname"><span class="pre">sql_text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#tbmtools.core.verification.sql_text" title="Link to this definition"></a></dt>
+<dd><p>Quote a value for use as a SQL string literal.</p>
+<p>Single quotes in the value are escaped by doubling them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> – Value to convert to a SQL string literal.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>The stringified value enclosed in single quotes and SQL-escaped.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.verification.select_network_lines">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.verification.</span></span><span class="sig-name descname"><span class="pre">select_network_lines</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tlines</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">agency_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">route_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#tbmtools.core.verification.select_network_lines" title="Link to this definition"></a></dt>
+<dd><p>Create a feature layer for a network route.</p>
+<p>Selects transit lines matching the agency name and a route-name
+prefix based on <code class="docutils literal notranslate"><span class="pre">route_id</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tlines</strong> – Transit-line feature class or layer.</p></li>
+<li><p><strong>agency_name</strong> – Agency name to match.</p></li>
+<li><p><strong>route_id</strong> – Route ID used to match the beginning of the network route name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Name of the selected transit-line feature layer.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If no network transit line matches the agency and route.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.verification.select_network_segments">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.verification.</span></span><span class="sig-name descname"><span class="pre">select_network_segments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tsegs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tline_sel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#tbmtools.core.verification.select_network_segments" title="Link to this definition"></a></dt>
+<dd><p>Create a feature layer for segments belonging to selected lines.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tsegs</strong> – Transit-segment feature class or layer.</p></li>
+<li><p><strong>tline_sel</strong> – Selected transit-line layer whose IDs determine the segments.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Name of the transit-segment feature layer.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.verification.select_feed_route">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.verification.</span></span><span class="sig-name descname"><span class="pre">select_feed_route</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">routes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">route_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#tbmtools.core.verification.select_feed_route" title="Link to this definition"></a></dt>
+<dd><p>Create a feature layer for a feed route ID.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>routes</strong> – Feed-routes feature class or layer.</p></li>
+<li><p><strong>route_id</strong> – Route ID to select from the feed routes.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Name of the selected feed-route feature layer.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.verification.measure_transit_line_accuracy">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.verification.</span></span><span class="sig-name descname"><span class="pre">measure_transit_line_accuracy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">agency_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">route_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tlines</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tsegs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feed_routes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#tbmtools.core.verification.measure_transit_line_accuracy" title="Link to this definition"></a></dt>
+<dd><p>Measure transit segment proximity to a feed route at a distance.</p>
+<p>Selects the network transit line and its segments, selects the
+matching feed route, and identifies segments farther than <code class="docutils literal notranslate"><span class="pre">dist</span></code>
+from that route. The match percentage is the percentage of selected
+network segments not identified as outliers. Outlier service miles
+are computed from the selected outlier segment geometry lengths.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>agency_name</strong> – Agency name associated with the network route.</p></li>
+<li><p><strong>route_id</strong> – Route ID to compare.</p></li>
+<li><p><strong>tlines</strong> – Transit-line feature class or layer.</p></li>
+<li><p><strong>tsegs</strong> – Transit-segment feature class or layer.</p></li>
+<li><p><strong>feed_routes</strong> – Feed-routes feature class or layer.</p></li>
+<li><p><strong>dist</strong> – Search distance passed to ArcPy for the spatial selection.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><em>tseg_outlier_sel</em> – ArcPy selection of transit segments outside the distance
+threshold.</p></li>
+<li><p><em>route_sel</em> – ArcPy feature layer for the matching feed route.</p></li>
+<li><p><em>tseg_match_pct</em> – Percentage of selected transit segments within the distance
+threshold.</p></li>
+<li><p><em>outlier_srvcmi</em> – Total outlier segment geometry length in miles.</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Exception</strong> – If ArcPy fails while selecting outlier segments by location.</p></li>
+<li><p><strong>ValueError</strong> – If the network route cannot be found.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.verification.measure_transit_line_precision">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.verification.</span></span><span class="sig-name descname"><span class="pre">measure_transit_line_precision</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">agency_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">route_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tlines</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tsegs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feed_routes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gdb</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#tbmtools.core.verification.measure_transit_line_precision" title="Link to this definition"></a></dt>
+<dd><p>Measure route match percentage across distance thresholds.</p>
+<p>Tests distances of 12, 24, 48, 83, and 165 feet, stopping early if
+all transit segments match. It returns the result for the final
+tested distance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>agency_name</strong> – Agency name associated with the network route.</p></li>
+<li><p><strong>route_id</strong> – Route ID to compare.</p></li>
+<li><p><strong>tlines</strong> – Transit-line feature class to load into a layer.</p></li>
+<li><p><strong>tsegs</strong> – Transit-segment feature class to load into a layer.</p></li>
+<li><p><strong>feed_routes</strong> – Feed-routes feature class to load into a layer.</p></li>
+<li><p><strong>gdb</strong> – Geodatabase used as the ArcPy workspace.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><em>Measurements for the last tested threshold, with keys</em></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">agency_name</span></code>, <code class="docutils literal notranslate"><span class="pre">route_id</span></code>, <code class="docutils literal notranslate"><span class="pre">dist</span></code>, <code class="docutils literal notranslate"><span class="pre">tseg_match_pct</span></code>, and</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">outlier_srvcmi</span></code>.</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>Exception</strong> – If a worker cannot create a feature layer or an ArcPy selection
+fails.</p></li>
+<li><p><strong>ValueError</strong> – If the requested network route cannot be found.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.verification.measure_transit_line_precision_wrapper">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.verification.</span></span><span class="sig-name descname"><span class="pre">measure_transit_line_precision_wrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#tbmtools.core.verification.measure_transit_line_precision_wrapper" title="Link to this definition"></a></dt>
+<dd><p>Run transit-line precision measurement for one job tuple.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>job</strong> – Arguments passed to the precision measurement function.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>The precision measurements for the job.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.verification.verify_transit_lines">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.verification.</span></span><span class="sig-name descname"><span class="pre">verify_transit_lines</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">jobs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#tbmtools.core.verification.verify_transit_lines" title="Link to this definition"></a></dt>
+<dd><p>Measure transit line precision for a collection of jobs.</p>
+<p>Creates a multiprocessing pool and runs the precision measurement
+function for every job.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>jobs</strong> – Precision measurement arguments containing <code class="docutils literal notranslate"><span class="pre">agency_name</span></code>,
+<code class="docutils literal notranslate"><span class="pre">route_id</span></code>, transit-line feature class, transit-segment
+feature class, feed-routes feature class, and geodatabase.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Per-job precision measurements in input order.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../transit_tables/index.html" class="btn btn-neutral float-left" title="tbmtools.core.transit_tables" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../verify_transit_network/index.html" class="btn btn-neutral float-right" title="tbmtools.core.verify_transit_network" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, CMAP.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

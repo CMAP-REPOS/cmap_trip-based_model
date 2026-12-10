@@ -1,0 +1,302 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tbmtools.core.verify_transit_network &mdash; CMAP Trip-Based Travel Demand Model 26.4.22 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=08cf57ab"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="tbmtools.data" href="../../data/index.html" />
+    <link rel="prev" title="tbmtools.core.verification" href="../verification/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            CMAP Trip-Based Travel Demand Model
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Common tasks</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../pack.html">Packaging model data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../update.html">Updating transit networks</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Package reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">tbmtools</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../cli/index.html">tbmtools.cli</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../commands/index.html">tbmtools.commands</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../index.html">tbmtools.core</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html#submodules">Submodules</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/index.html">tbmtools.data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data_package/index.html">tbmtools.data_package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../matrix/index.html">tbmtools.matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../network/index.html">tbmtools.network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../project/index.html">tbmtools.project</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../utils/index.html">tbmtools.utils</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">CMAP Trip-Based Travel Demand Model</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">tbmtools</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">tbmtools.core</a></li>
+      <li class="breadcrumb-item active">tbmtools.core.verify_transit_network</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/autoapi/tbmtools/core/verify_transit_network/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-tbmtools.core.verify_transit_network">
+<span id="tbmtools-core-verify-transit-network"></span><h1>tbmtools.core.verify_transit_network<a class="headerlink" href="#module-tbmtools.core.verify_transit_network" title="Link to this heading"></a></h1>
+<p>Prepare and run transit-network verification against GTFS feeds.</p>
+<p>The script loads Emme network and feed shapefiles into an ArcGIS
+project, creates a verification map, runs route-level network
+comparisons, and writes a CSV report.</p>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.verify_transit_network.list_of_str">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.verify_transit_network.</span></span><span class="sig-name descname"><span class="pre">list_of_str</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">arg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#tbmtools.core.verify_transit_network.list_of_str" title="Link to this definition"></a></dt>
+<dd><p>Split a comma-separated command-line value into strings.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>arg</strong> – Comma-separated value.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p>Values produced by splitting <code class="docutils literal notranslate"><span class="pre">arg</span></code> on commas. Whitespace is not</p></li>
+<li><p><em>stripped.</em></p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.verify_transit_network.create_verification_project">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.verify_transit_network.</span></span><span class="sig-name descname"><span class="pre">create_verification_project</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aprx_location</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="headerlink" href="#tbmtools.core.verify_transit_network.create_verification_project" title="Link to this definition"></a></dt>
+<dd><p>Create or open an ArcGIS project for transit verification.</p>
+<p>Sets the project’s default toolbox to the verification toolbox
+bundled with this module and saves the project.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> – Project name and directory name under <code class="docutils literal notranslate"><span class="pre">config.PROJ_DIR</span></code>.</p></li>
+<li><p><strong>aprx_location</strong> – Directory in which to create or open the ArcGIS project.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>The created or opened ArcGIS project.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.verify_transit_network.feed_shps_to_gdb">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.verify_transit_network.</span></span><span class="sig-name descname"><span class="pre">feed_shps_to_gdb</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feed_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gdb</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prj</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#tbmtools.core.verify_transit_network.feed_shps_to_gdb" title="Link to this definition"></a></dt>
+<dd><p>Project and merge a feed’s shapefiles in a geodatabase.</p>
+<p>Each shapefile found recursively under <code class="docutils literal notranslate"><span class="pre">feed_dir</span></code> is projected to
+<code class="docutils literal notranslate"><span class="pre">prj</span></code> and written into <code class="docutils literal notranslate"><span class="pre">gdb</span></code>. Projected feature classes sharing
+the same shapefile stem are then merged into one feature class.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>feed_dir</strong> – Root directory containing feed shapefiles.</p></li>
+<li><p><strong>gdb</strong> – Output geodatabase or feature dataset.</p></li>
+<li><p><strong>prj</strong> – Spatial reference used to project the shapefiles.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.verify_transit_network.load_verification_database">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.verify_transit_network.</span></span><span class="sig-name descname"><span class="pre">load_verification_database</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">aprx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">network_shp_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feeds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#tbmtools.core.verify_transit_network.load_verification_database" title="Link to this definition"></a></dt>
+<dd><p>Load network and GTFS feed shapefiles into project geodatabase.</p>
+<p>Recreates the <code class="docutils literal notranslate"><span class="pre">Network</span></code> and <code class="docutils literal notranslate"><span class="pre">Feeds</span></code> feature datasets, imports
+the Emme network shapefiles, creates a transit-line-to-segment
+relationship class, and projects and merges the feed shapefiles into
+<code class="docutils literal notranslate"><span class="pre">Feeds</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>aprx</strong> – ArcGIS project whose default geodatabase will receive the data.</p></li>
+<li><p><strong>network_shp_dir</strong> – Directory containing the Emme network shapefiles and a
+projection file.</p></li>
+<li><p><strong>feeds</strong> – Feed directories whose shapefiles will be loaded.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.verify_transit_network.build_verification_map">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.verify_transit_network.</span></span><span class="sig-name descname"><span class="pre">build_verification_map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">aprx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#tbmtools.core.verify_transit_network.build_verification_map" title="Link to this definition"></a></dt>
+<dd><p>Build a symbolized verification map in an ArcGIS project.</p>
+<p>Removes existing maps, creates a map named <code class="docutils literal notranslate"><span class="pre">Network</span> <span class="pre">Vs.</span> <span class="pre">Feed</span></code>,
+adds a basemap, and adds feature classes from the project’s
+geodatabase to grouped layers. Applies the corresponding layer-file
+symbology where available.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>aprx</strong> – Project containing the loaded verification datasets.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.verify_transit_network.list_verification_jobs">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.verify_transit_network.</span></span><span class="sig-name descname"><span class="pre">list_verification_jobs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feeds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verification_gdb</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trip_aggregation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#tbmtools.core.verify_transit_network.list_verification_jobs" title="Link to this definition"></a></dt>
+<dd><p>Build route-level verification job descriptions for the feeds.</p>
+<p>Seasonal routes are excluded. Each job specifies the agency, route,
+network transit-line and transit-segment feature classes, agency
+route feature class, and verification geodatabase.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>feeds</strong> – Feed directories to include.</p></li>
+<li><p><strong>verification_gdb</strong> – Geodatabase containing the network and feed verification data.</p></li>
+<li><p><strong>trip_aggregation</strong> – Whether identical trips have been aggregated into route names.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><em>Jobs represented as::</em> – (agency_name, route_id, transit_lines, transit_segments,
+feed_routes, verification_gdb)</p></li>
+<li><p><em>tuples.</em></p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.verify_transit_network.write_verification_report">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.verify_transit_network.</span></span><span class="sig-name descname"><span class="pre">write_verification_report</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">notes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#tbmtools.core.verify_transit_network.write_verification_report" title="Link to this definition"></a></dt>
+<dd><p>Write route verification results to a CSV report.</p>
+<p>Writes <code class="docutils literal notranslate"><span class="pre">transit_line_verification_report.csv</span></code> in <code class="docutils literal notranslate"><span class="pre">out_dir</span></code>.
+Results with a defined segment match percentage are written with
+their distance, match percentage, outlier service miles, and any
+route note. Results without transit segments are reported to
+standard output only.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>results</strong> – Verification results containing <code class="docutils literal notranslate"><span class="pre">agency_name</span></code>, <code class="docutils literal notranslate"><span class="pre">route_id</span></code>,
+<code class="docutils literal notranslate"><span class="pre">dist</span></code>, <code class="docutils literal notranslate"><span class="pre">tseg_match_pct</span></code>, and <code class="docutils literal notranslate"><span class="pre">outlier_srvcmi</span></code> fields.</p></li>
+<li><p><strong>notes</strong> – Notes indexed by agency name and then route ID.</p></li>
+<li><p><strong>out_dir</strong> – Directory in which to write the report.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.verify_transit_network.parse_args">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.verify_transit_network.</span></span><span class="sig-name descname"><span class="pre">parse_args</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">argparse.Namespace</span></span></span><a class="headerlink" href="#tbmtools.core.verify_transit_network.parse_args" title="Link to this definition"></a></dt>
+<dd><p>Parse command-line arguments for the verification workflow.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>argv</strong> – Arguments to parse. If omitted, arguments are read from
+<code class="docutils literal notranslate"><span class="pre">sys.argv</span></code>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Parsed verification workflow arguments.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.verify_transit_network.main">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.verify_transit_network.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#tbmtools.core.verify_transit_network.main" title="Link to this definition"></a></dt>
+<dd><p>Run the verification workflow from command-line args.</p>
+<p>Parses network-shapefile, feed-directory, notes-file, and
+output-directory arguments; prepares the ArcGIS project and
+datasets; runs verification; and writes the CSV report.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../verification/index.html" class="btn btn-neutral float-left" title="tbmtools.core.verification" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../data/index.html" class="btn btn-neutral float-right" title="tbmtools.data" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, CMAP.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

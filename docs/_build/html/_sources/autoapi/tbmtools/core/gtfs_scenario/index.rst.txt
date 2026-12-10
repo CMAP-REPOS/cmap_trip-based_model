@@ -1,0 +1,67 @@
+tbmtools.core.gtfs_scenario
+===========================
+
+.. py:module:: tbmtools.core.gtfs_scenario
+
+.. autoapi-nested-parse::
+
+   Build and prepare an Emme scenario for GTFS transit data.
+
+   The module builds highway and rail networks, adds GTFS network fields
+   and extra attributes, expands Emme database capacities, and exports the
+   resulting transit network for verification.
+
+
+
+
+
+Module Contents
+---------------
+
+.. py:function:: build_base_network(rail_network_file: str | pathlib.Path, scenario: Any) -> None
+
+   Build a base network for loading GTFS information.
+
+   Adds modes, nodes, links, turns, link shape, and transit vehicles to
+   a scenario from mode transaction files, base network transaction
+   files, a turn transaction file, a link-shape transaction file, and a
+   transit-vehicle transaction file. Removes truck modes and adds bus
+   modes to highway links according to their volume-delay functions.
+
+   :param rail_network_file: Path to the rail base-network transaction file.
+   :param scenario: Scenario in which to build the network.
+
+
+.. py:function:: configure_schema(scenario: Any) -> None
+
+   Configure a scenario's schema to store GTFS information.
+
+   Creates network fields and extra attributes in transit line and
+   transit segment domains for storing imported GTFS data.
+
+   :param scenario: Scenario whose schema will be configured for GTFS data.
+
+
+.. py:function:: modify_database(emmebank: Any) -> None
+
+   Increase database dimensions to accommodate GTFS data.
+
+   Raises the transit-line, transit-segment, and extra-attribute-value
+   limits to at least 40,000, 2,000,000, and 20,000,000, respectively.
+   Database dimensions are changed only if one or more current limits
+   are below these thresholds.
+
+   :param emmebank: Emme database whose dimensions may need to be increased.
+
+
+.. py:function:: export_network(scenario: Any) -> pathlib.Path
+
+   Export the transit network for a scenario.
+
+   The scenario network is exported as a shapefile.
+
+   :param scenario: Scenario whose transit network is exported and checked.
+
+   :rtype: Path to the parent directory of the exported shapefiles.
+
+

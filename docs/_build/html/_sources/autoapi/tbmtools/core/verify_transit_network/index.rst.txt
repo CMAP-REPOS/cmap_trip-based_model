@@ -1,0 +1,135 @@
+tbmtools.core.verify_transit_network
+====================================
+
+.. py:module:: tbmtools.core.verify_transit_network
+
+.. autoapi-nested-parse::
+
+   Prepare and run transit-network verification against GTFS feeds.
+
+   The script loads Emme network and feed shapefiles into an ArcGIS
+   project, creates a verification map, runs route-level network
+   comparisons, and writes a CSV report.
+
+
+
+
+
+Module Contents
+---------------
+
+.. py:function:: list_of_str(arg: str) -> list[str]
+
+   Split a comma-separated command-line value into strings.
+
+   :param arg: Comma-separated value.
+
+   :returns: * Values produced by splitting ``arg`` on commas. Whitespace is not
+             * *stripped.*
+
+
+.. py:function:: create_verification_project(name: str, aprx_location: pathlib.Path) -> Any
+
+   Create or open an ArcGIS project for transit verification.
+
+   Sets the project's default toolbox to the verification toolbox
+   bundled with this module and saves the project.
+
+   :param name: Project name and directory name under ``config.PROJ_DIR``.
+   :param aprx_location: Directory in which to create or open the ArcGIS project.
+
+   :rtype: The created or opened ArcGIS project.
+
+
+.. py:function:: feed_shps_to_gdb(feed_dir: str | pathlib.Path, gdb: str | pathlib.Path, prj: str | pathlib.Path) -> None
+
+   Project and merge a feed's shapefiles in a geodatabase.
+
+   Each shapefile found recursively under ``feed_dir`` is projected to
+   ``prj`` and written into ``gdb``. Projected feature classes sharing
+   the same shapefile stem are then merged into one feature class.
+
+   :param feed_dir: Root directory containing feed shapefiles.
+   :param gdb: Output geodatabase or feature dataset.
+   :param prj: Spatial reference used to project the shapefiles.
+
+
+.. py:function:: load_verification_database(aprx: Any, network_shp_dir: str | pathlib.Path, feeds: Iterable[str | pathlib.Path]) -> None
+
+   Load network and GTFS feed shapefiles into project geodatabase.
+
+   Recreates the ``Network`` and ``Feeds`` feature datasets, imports
+   the Emme network shapefiles, creates a transit-line-to-segment
+   relationship class, and projects and merges the feed shapefiles into
+   ``Feeds``.
+
+   :param aprx: ArcGIS project whose default geodatabase will receive the data.
+   :param network_shp_dir: Directory containing the Emme network shapefiles and a
+                           projection file.
+   :param feeds: Feed directories whose shapefiles will be loaded.
+
+
+.. py:function:: build_verification_map(aprx: Any) -> None
+
+   Build a symbolized verification map in an ArcGIS project.
+
+   Removes existing maps, creates a map named ``Network Vs. Feed``,
+   adds a basemap, and adds feature classes from the project's
+   geodatabase to grouped layers. Applies the corresponding layer-file
+   symbology where available.
+
+   :param aprx: Project containing the loaded verification datasets.
+
+
+.. py:function:: list_verification_jobs(feeds: Iterable[str | pathlib.Path], verification_gdb: str | pathlib.Path, trip_aggregation: bool) -> list[tuple[str, str, str, str, str, str | pathlib.Path]]
+
+   Build route-level verification job descriptions for the feeds.
+
+   Seasonal routes are excluded. Each job specifies the agency, route,
+   network transit-line and transit-segment feature classes, agency
+   route feature class, and verification geodatabase.
+
+   :param feeds: Feed directories to include.
+   :param verification_gdb: Geodatabase containing the network and feed verification data.
+   :param trip_aggregation: Whether identical trips have been aggregated into route names.
+
+   :returns: * *Jobs represented as::* -- (agency_name, route_id, transit_lines, transit_segments,
+               feed_routes, verification_gdb)
+             * *tuples.*
+
+
+.. py:function:: write_verification_report(results: Iterable[Mapping[str, Any]], notes: dict[str, dict[str, str]], out_dir: str | pathlib.Path) -> None
+
+   Write route verification results to a CSV report.
+
+   Writes ``transit_line_verification_report.csv`` in ``out_dir``.
+   Results with a defined segment match percentage are written with
+   their distance, match percentage, outlier service miles, and any
+   route note. Results without transit segments are reported to
+   standard output only.
+
+   :param results: Verification results containing ``agency_name``, ``route_id``,
+                   ``dist``, ``tseg_match_pct``, and ``outlier_srvcmi`` fields.
+   :param notes: Notes indexed by agency name and then route ID.
+   :param out_dir: Directory in which to write the report.
+
+
+.. py:function:: parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace
+
+   Parse command-line arguments for the verification workflow.
+
+   :param argv: Arguments to parse. If omitted, arguments are read from
+                ``sys.argv``.
+
+   :rtype: Parsed verification workflow arguments.
+
+
+.. py:function:: main() -> None
+
+   Run the verification workflow from command-line args.
+
+   Parses network-shapefile, feed-directory, notes-file, and
+   output-directory arguments; prepares the ArcGIS project and
+   datasets; runs verification; and writes the CSV report.
+
+

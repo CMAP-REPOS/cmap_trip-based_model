@@ -5,17 +5,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Index &mdash; CMAP Trip-Based Travel Demand Model c24q2 documentation</title>
+  <title>Index &mdash; CMAP Trip-Based Travel Demand Model 26.4.22 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=e7a3b759"></script>
+      <script src="_static/documentation_options.js?v=08cf57ab"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
       <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
 
 
@@ -178,8 +178,8 @@ const runMermaid = async (rerun) => {
                                     el.removeAttribute('data-mermaid-deferred');
                                     // Apply zoom to the now-rendered diagram, matching
                                     // the decoration visible diagrams receive.
-                                    if (true) {
-                                        addZoomToSvgs(d3.selectAll(".mermaid").select(function() {
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
                                             return this.querySelector("svg");
                                         }));
                                     }
@@ -202,10 +202,10 @@ const runMermaid = async (rerun) => {
     const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
     const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
 
-    if (true) {
-        const mermaids_to_add_zoom = -1 === -1 ? mermaids_active.length : -1;
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
         if(mermaids_to_add_zoom > 0) {
-            var svgs = d3.selectAll(".mermaid").select(function() {
+            var svgs = d3.selectAll("").select(function() {
                 return this.querySelector("svg");
             });
             // Wait until every active (visible) diagram has rendered. Deferred
@@ -304,7 +304,7 @@ const runMermaid = async (rerun) => {
                 svg.style.maxWidth = '100%';
                 svg.style.display = 'block';
 
-                if (true) {
+                if (false) {
                     setTimeout(() => {
                         const g = svg.querySelector('g');
                         if (g) {
@@ -405,7 +405,7 @@ window.runMermaid = runMermaid;</script>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Package reference</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="tbmtools.html">tbmtools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="autoapi/tbmtools/index.html">tbmtools</a></li>
 </ul>
 
         </div>
@@ -435,22 +435,119 @@ window.runMermaid = runMermaid;</script>
 <h1 id="index">Index</h1>
 
 <div class="genindex-jumpbox">
- <a href="#C"><strong>C</strong></a>
+ <a href="#A"><strong>A</strong></a>
+ | <a href="#B"><strong>B</strong></a>
+ | <a href="#C"><strong>C</strong></a>
+ | <a href="#D"><strong>D</strong></a>
  | <a href="#E"><strong>E</strong></a>
+ | <a href="#F"><strong>F</strong></a>
+ | <a href="#G"><strong>G</strong></a>
+ | <a href="#H"><strong>H</strong></a>
+ | <a href="#I"><strong>I</strong></a>
+ | <a href="#L"><strong>L</strong></a>
  | <a href="#M"><strong>M</strong></a>
+ | <a href="#N"><strong>N</strong></a>
  | <a href="#P"><strong>P</strong></a>
  | <a href="#R"><strong>R</strong></a>
+ | <a href="#S"><strong>S</strong></a>
  | <a href="#T"><strong>T</strong></a>
+ | <a href="#V"><strong>V</strong></a>
+ | <a href="#W"><strong>W</strong></a>
+ | <a href="#Y"><strong>Y</strong></a>
  
 </div>
-<h2 id="C">C</h2>
+<h2 id="A">A</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="tbmtools.html#tbmtools.data_package.compress_data">compress_data() (in module tbmtools.data_package)</a>
+      <li><a href="autoapi/tbmtools/core/transit_feed/index.html#tbmtools.core.transit_feed.agency_modes">agency_modes (in module tbmtools.core.transit_feed)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="B">B</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/project/index.html#tbmtools.project.Project.base_network_transaction">base_network_transaction (tbmtools.project.Project attribute)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/gtfs_scenario/index.html#tbmtools.core.gtfs_scenario.build_base_network">build_base_network() (in module tbmtools.core.gtfs_scenario)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="tbmtools.html#tbmtools.data_package.copy_data">copy_data() (in module tbmtools.data_package)</a>
+      <li><a href="autoapi/tbmtools/core/verify_transit_network/index.html#tbmtools.core.verify_transit_network.build_verification_map">build_verification_map() (in module tbmtools.core.verify_transit_network)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_tables/index.html#tbmtools.core.transit_tables.bus_line_table_schema">bus_line_table_schema (in module tbmtools.core.transit_tables)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_tables/index.html#tbmtools.core.transit_tables.bus_segment_table_schema">bus_segment_table_schema (in module tbmtools.core.transit_tables)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="C">C</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/utils/index.html#tbmtools.utils.calculate_vadt">calculate_vadt() (in module tbmtools.utils)</a>
+</li>
+      <li><a href="autoapi/tbmtools/project/index.html#tbmtools.project.Project.change_database_dimensions">change_database_dimensions (tbmtools.project.Project attribute)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_feed/index.html#tbmtools.core.transit_feed.clean">clean() (in module tbmtools.core.transit_feed)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_feed/index.html#tbmtools.core.transit_feed.clean_feeds">clean_feeds() (in module tbmtools.core.transit_feed)</a>
+</li>
+      <li><a href="autoapi/tbmtools/utils/index.html#tbmtools.utils.clone_proenv">clone_proenv() (in module tbmtools.utils)</a>
+</li>
+      <li><a href="autoapi/tbmtools/utils/index.html#tbmtools.utils.compress">compress() (in module tbmtools.utils)</a>
+</li>
+      <li><a href="autoapi/tbmtools/data_package/index.html#tbmtools.data_package.compress_data">compress_data() (in module tbmtools.data_package)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_tables/index.html#tbmtools.core.transit_tables.compute_metra_segment_fares">compute_metra_segment_fares() (in module tbmtools.core.transit_tables)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_tables/index.html#tbmtools.core.transit_tables.compute_transit_line_tod">compute_transit_line_tod() (in module tbmtools.core.transit_tables)</a>
+</li>
+      <li><a href="autoapi/tbmtools/utils/index.html#tbmtools.utils.conda_env">conda_env() (in module tbmtools.utils)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/config/index.html#tbmtools.core.config.Config">Config (class in tbmtools.core.config)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/config/index.html#tbmtools.core.config.config">config (in module tbmtools.core.config)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/core/gtfs_scenario/index.html#tbmtools.core.gtfs_scenario.configure_schema">configure_schema() (in module tbmtools.core.gtfs_scenario)</a>
+</li>
+      <li><a href="autoapi/tbmtools/project/index.html#tbmtools.project.connect">connect() (in module tbmtools.project)</a>
+</li>
+      <li><a href="autoapi/tbmtools/data_package/index.html#tbmtools.data_package.copy_data">copy_data() (in module tbmtools.data_package)</a>
+</li>
+      <li><a href="autoapi/tbmtools/utils/index.html#tbmtools.utils.copy_prods_attrs">copy_prods_attrs() (in module tbmtools.utils)</a>
+</li>
+      <li><a href="autoapi/tbmtools/project/index.html#tbmtools.project.Project.copy_scenario">copy_scenario (tbmtools.project.Project attribute)</a>
+</li>
+      <li><a href="autoapi/tbmtools/project/index.html#tbmtools.project.Project.create_extra_attribute">create_extra_attribute (tbmtools.project.Project attribute)</a>
+</li>
+      <li><a href="autoapi/tbmtools/project/index.html#tbmtools.project.Project.create_network_field">create_network_field (tbmtools.project.Project attribute)</a>
+</li>
+      <li><a href="autoapi/tbmtools/project/index.html#tbmtools.project.Project.create_scenario">create_scenario (tbmtools.project.Project attribute)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/verify_transit_network/index.html#tbmtools.core.verify_transit_network.create_verification_project">create_verification_project() (in module tbmtools.core.verify_transit_network)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_feed/index.html#tbmtools.core.transit_feed.cta_cleaner">cta_cleaner() (in module tbmtools.core.transit_feed)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/config/index.html#tbmtools.core.config.Config.cta_feed">cta_feed (tbmtools.core.config.Config attribute)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_tables/index.html#tbmtools.core.transit_tables.cta_rail_route_id_codes">cta_rail_route_id_codes (in module tbmtools.core.transit_tables)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="D">D</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/core/config/index.html#tbmtools.core.config.Config.date">date (tbmtools.core.config.Config attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/project/index.html#tbmtools.project.Project.db_dir">db_dir (tbmtools.project.Project attribute)</a>
+</li>
+      <li><a href="autoapi/tbmtools/project/index.html#tbmtools.project.Project.dir">dir (tbmtools.project.Project attribute)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -458,28 +555,296 @@ window.runMermaid = runMermaid;</script>
 <h2 id="E">E</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="tbmtools.html#tbmtools.data_package.export_data">export_data() (in module tbmtools.data_package)</a>
+      <li><a href="autoapi/tbmtools/network/highway/index.html#tbmtools.network.highway.export_all">export_all() (in module tbmtools.network.highway)</a>
+
+      <ul>
+        <li><a href="autoapi/tbmtools/network/transit/index.html#tbmtools.network.transit.export_all">(in module tbmtools.network.transit)</a>
 </li>
+      </ul></li>
+      <li><a href="autoapi/tbmtools/matrix/person_trip/index.html#tbmtools.matrix.person_trip.export_auto">export_auto() (in module tbmtools.matrix.person_trip)</a>
+
+      <ul>
+        <li><a href="autoapi/tbmtools/matrix/vehicle_trip/index.html#tbmtools.matrix.vehicle_trip.export_auto">(in module tbmtools.matrix.vehicle_trip)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/tbmtools/data_package/index.html#tbmtools.data_package.export_data">export_data() (in module tbmtools.data_package)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_tables/index.html#tbmtools.core.transit_tables.export_data_tables">export_data_tables() (in module tbmtools.core.transit_tables)</a>
+</li>
+      <li><a href="autoapi/tbmtools/matrix/skim/index.html#tbmtools.matrix.skim.export_highway">export_highway() (in module tbmtools.matrix.skim)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_tables/index.html#tbmtools.core.transit_tables.export_itineraries">export_itineraries() (in module tbmtools.core.transit_tables)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/gtfs_scenario/index.html#tbmtools.core.gtfs_scenario.export_network">export_network() (in module tbmtools.core.gtfs_scenario)</a>
+</li>
+      <li><a href="autoapi/tbmtools/project/index.html#tbmtools.project.Project.export_network_as_shapefile">export_network_as_shapefile (tbmtools.project.Project attribute)</a>
+</li>
+      <li><a href="autoapi/tbmtools/network/highway/index.html#tbmtools.network.highway.export_shapefiles_day">export_shapefiles_day() (in module tbmtools.network.highway)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/network/highway/index.html#tbmtools.network.highway.export_shapefiles_tod">export_shapefiles_tod() (in module tbmtools.network.highway)</a>
+
+      <ul>
+        <li><a href="autoapi/tbmtools/network/transit/index.html#tbmtools.network.transit.export_shapefiles_tod">(in module tbmtools.network.transit)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/tbmtools/network/highway/index.html#tbmtools.network.highway.export_transaction_files_day">export_transaction_files_day() (in module tbmtools.network.highway)</a>
+</li>
+      <li><a href="autoapi/tbmtools/network/highway/index.html#tbmtools.network.highway.export_transaction_files_tod">export_transaction_files_tod() (in module tbmtools.network.highway)</a>
+
+      <ul>
+        <li><a href="autoapi/tbmtools/network/transit/index.html#tbmtools.network.transit.export_transaction_files_tod">(in module tbmtools.network.transit)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/tbmtools/matrix/person_trip/index.html#tbmtools.matrix.person_trip.export_transit">export_transit() (in module tbmtools.matrix.person_trip)</a>
+
+      <ul>
+        <li><a href="autoapi/tbmtools/matrix/skim/index.html#tbmtools.matrix.skim.export_transit">(in module tbmtools.matrix.skim)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/tbmtools/project/index.html#tbmtools.project.Project.export_transit_lines">export_transit_lines (tbmtools.project.Project attribute)</a>
+</li>
+      <li><a href="autoapi/tbmtools/matrix/person_trip/index.html#tbmtools.matrix.person_trip.export_trip_roster">export_trip_roster() (in module tbmtools.matrix.person_trip)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/config/index.html#tbmtools.core.config.Config.express_cta">express_cta (tbmtools.core.config.Config attribute)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/config/index.html#tbmtools.core.config.Config.express_pace">express_pace (tbmtools.core.config.Config attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="F">F</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/core/verify_transit_network/index.html#tbmtools.core.verify_transit_network.feed_shps_to_gdb">feed_shps_to_gdb() (in module tbmtools.core.verify_transit_network)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/core/extract_rail_network/index.html#tbmtools.core.extract_rail_network.filter_mrn">filter_mrn() (in module tbmtools.core.extract_rail_network)</a>
+</li>
+      <li><a href="autoapi/tbmtools/utils/index.html#tbmtools.utils.flag_disconnected_transit_ods">flag_disconnected_transit_ods() (in module tbmtools.utils)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="G">G</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/core/transit_feed/index.html#tbmtools.core.transit_feed.get_agency_id">get_agency_id() (in module tbmtools.core.transit_feed)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_feed/index.html#tbmtools.core.transit_feed.get_agency_name">get_agency_name() (in module tbmtools.core.transit_feed)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_feed/index.html#tbmtools.core.transit_feed.get_express_routes">get_express_routes() (in module tbmtools.core.transit_feed)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_feed/index.html#tbmtools.core.transit_feed.get_local_routes">get_local_routes() (in module tbmtools.core.transit_feed)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/core/transit_feed/index.html#tbmtools.core.transit_feed.get_regular_routes">get_regular_routes() (in module tbmtools.core.transit_feed)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_feed/index.html#tbmtools.core.transit_feed.get_route_ids">get_route_ids() (in module tbmtools.core.transit_feed)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_feed/index.html#tbmtools.core.transit_feed.get_route_short_name">get_route_short_name() (in module tbmtools.core.transit_feed)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_feed/index.html#tbmtools.core.transit_feed.get_seasonal_routes">get_seasonal_routes() (in module tbmtools.core.transit_feed)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="H">H</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/core/config/index.html#tbmtools.core.config.Config.highway_links">highway_links (tbmtools.core.config.Config attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/core/config/index.html#tbmtools.core.config.Config.highway_nodes">highway_nodes (tbmtools.core.config.Config attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="I">I</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/project/index.html#tbmtools.project.Project.import_from_gtfs">import_from_gtfs (tbmtools.project.Project attribute)</a>
+</li>
+      <li><a href="autoapi/tbmtools/project/index.html#tbmtools.project.Project.import_schedule_from_gtfs">import_schedule_from_gtfs (tbmtools.project.Project attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/project/index.html#tbmtools.project.Project.init_modeller">init_modeller() (tbmtools.project.Project method)</a>
+</li>
+      <li><a href="autoapi/tbmtools/project/index.html#tbmtools.project.Project.init_tools">init_tools() (tbmtools.project.Project method)</a>
+</li>
+      <li><a href="autoapi/tbmtools/utils/index.html#tbmtools.utils.install_tbmtools">install_tbmtools() (in module tbmtools.utils)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="L">L</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/core/config/index.html#tbmtools.core.config.Config.link_shape">link_shape (tbmtools.core.config.Config attribute)</a>
+</li>
+      <li><a href="autoapi/tbmtools/project/index.html#tbmtools.project.Project.link_shape_transaction">link_shape_transaction (tbmtools.project.Project attribute)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/verify_transit_network/index.html#tbmtools.core.verify_transit_network.list_of_str">list_of_str() (in module tbmtools.core.verify_transit_network)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/verify_transit_network/index.html#tbmtools.core.verify_transit_network.list_verification_jobs">list_verification_jobs() (in module tbmtools.core.verify_transit_network)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_feed/index.html#tbmtools.core.transit_feed.load">load() (in module tbmtools.core.transit_feed)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/utils/index.html#tbmtools.utils.load_config">load_config() (in module tbmtools.utils)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_feed/index.html#tbmtools.core.transit_feed.load_feeds">load_feeds() (in module tbmtools.core.transit_feed)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/config/index.html#tbmtools.core.config.Config.load_from_toml">load_from_toml() (tbmtools.core.config.Config class method)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/verify_transit_network/index.html#tbmtools.core.verify_transit_network.load_verification_database">load_verification_database() (in module tbmtools.core.verify_transit_network)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_feed/index.html#tbmtools.core.transit_feed.logger">logger (in module tbmtools.core.transit_feed)</a>
+
+      <ul>
+        <li><a href="autoapi/tbmtools/core/transit_tables/index.html#tbmtools.core.transit_tables.logger">(in module tbmtools.core.transit_tables)</a>
+</li>
+      </ul></li>
   </ul></td>
 </tr></table>
 
 <h2 id="M">M</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/cli/index.html#tbmtools.cli.main">main() (in module tbmtools.cli)</a>
+
+      <ul>
+        <li><a href="autoapi/tbmtools/core/extract_rail_network/index.html#tbmtools.core.extract_rail_network.main">(in module tbmtools.core.extract_rail_network)</a>
+</li>
+        <li><a href="autoapi/tbmtools/core/verify_transit_network/index.html#tbmtools.core.verify_transit_network.main">(in module tbmtools.core.verify_transit_network)</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/tbmtools/matrix/person_trip/index.html#tbmtools.matrix.person_trip.matrix_from_roster">matrix_from_roster() (in module tbmtools.matrix.person_trip)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/verification/index.html#tbmtools.core.verification.measure_transit_line_accuracy">measure_transit_line_accuracy() (in module tbmtools.core.verification)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/verification/index.html#tbmtools.core.verification.measure_transit_line_precision">measure_transit_line_precision() (in module tbmtools.core.verification)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/verification/index.html#tbmtools.core.verification.measure_transit_line_precision_wrapper">measure_transit_line_precision_wrapper() (in module tbmtools.core.verification)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/config/index.html#tbmtools.core.config.Config.metra_feed">metra_feed (tbmtools.core.config.Config attribute)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_tables/index.html#tbmtools.core.transit_tables.metra_route_id_codes">metra_route_id_codes (in module tbmtools.core.transit_tables)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/config/index.html#tbmtools.core.config.Config.missing_rail_links">missing_rail_links (tbmtools.core.config.Config attribute)</a>
+</li>
+      <li><a href="autoapi/tbmtools/project/index.html#tbmtools.project.Project.mode_transaction">mode_transaction (tbmtools.project.Project attribute)</a>
+</li>
+      <li><a href="autoapi/tbmtools/project/index.html#tbmtools.project.Project.modeller">modeller (tbmtools.project.Project attribute)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/gtfs_scenario/index.html#tbmtools.core.gtfs_scenario.modify_database">modify_database() (in module tbmtools.core.gtfs_scenario)</a>
+</li>
+      <li><a href="autoapi/tbmtools/utils/index.html#tbmtools.utils.modify_env">modify_env() (in module tbmtools.utils)</a>
+</li>
       <li>
     module
 
       <ul>
-        <li><a href="tbmtools.html#module-tbmtools.data_package">tbmtools.data_package</a>
+        <li><a href="autoapi/tbmtools/index.html#module-tbmtools">tbmtools</a>
+</li>
+        <li><a href="autoapi/tbmtools/cli/index.html#module-tbmtools.cli">tbmtools.cli</a>
+</li>
+        <li><a href="autoapi/tbmtools/commands/index.html#module-tbmtools.commands">tbmtools.commands</a>
+</li>
+        <li><a href="autoapi/tbmtools/commands/update_transit/index.html#module-tbmtools.commands.update_transit">tbmtools.commands.update_transit</a>
+</li>
+        <li><a href="autoapi/tbmtools/core/index.html#module-tbmtools.core">tbmtools.core</a>
+</li>
+        <li><a href="autoapi/tbmtools/core/config/index.html#module-tbmtools.core.config">tbmtools.core.config</a>
+</li>
+        <li><a href="autoapi/tbmtools/core/extract_rail_network/index.html#module-tbmtools.core.extract_rail_network">tbmtools.core.extract_rail_network</a>
+</li>
+        <li><a href="autoapi/tbmtools/core/gtfs_scenario/index.html#module-tbmtools.core.gtfs_scenario">tbmtools.core.gtfs_scenario</a>
+</li>
+        <li><a href="autoapi/tbmtools/core/transit_feed/index.html#module-tbmtools.core.transit_feed">tbmtools.core.transit_feed</a>
+</li>
+        <li><a href="autoapi/tbmtools/core/transit_tables/index.html#module-tbmtools.core.transit_tables">tbmtools.core.transit_tables</a>
+</li>
+        <li><a href="autoapi/tbmtools/core/verification/index.html#module-tbmtools.core.verification">tbmtools.core.verification</a>
+</li>
+        <li><a href="autoapi/tbmtools/core/verify_transit_network/index.html#module-tbmtools.core.verify_transit_network">tbmtools.core.verify_transit_network</a>
+</li>
+        <li><a href="autoapi/tbmtools/data/index.html#module-tbmtools.data">tbmtools.data</a>
+</li>
+        <li><a href="autoapi/tbmtools/data_package/index.html#module-tbmtools.data_package">tbmtools.data_package</a>
+</li>
+        <li><a href="autoapi/tbmtools/matrix/index.html#module-tbmtools.matrix">tbmtools.matrix</a>
+</li>
+        <li><a href="autoapi/tbmtools/matrix/person_trip/index.html#module-tbmtools.matrix.person_trip">tbmtools.matrix.person_trip</a>
+</li>
+        <li><a href="autoapi/tbmtools/matrix/skim/index.html#module-tbmtools.matrix.skim">tbmtools.matrix.skim</a>
+</li>
+        <li><a href="autoapi/tbmtools/matrix/vehicle_trip/index.html#module-tbmtools.matrix.vehicle_trip">tbmtools.matrix.vehicle_trip</a>
+</li>
+        <li><a href="autoapi/tbmtools/network/index.html#module-tbmtools.network">tbmtools.network</a>
+</li>
+        <li><a href="autoapi/tbmtools/network/highway/index.html#module-tbmtools.network.highway">tbmtools.network.highway</a>
+</li>
+        <li><a href="autoapi/tbmtools/network/transit/index.html#module-tbmtools.network.transit">tbmtools.network.transit</a>
+</li>
+        <li><a href="autoapi/tbmtools/project/index.html#module-tbmtools.project">tbmtools.project</a>
+</li>
+        <li><a href="autoapi/tbmtools/utils/index.html#module-tbmtools.utils">tbmtools.utils</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/core/config/index.html#tbmtools.core.config.Config.mrn">mrn (tbmtools.core.config.Config attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="N">N</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/project/index.html#tbmtools.project.Project.network_calculator">network_calculator (tbmtools.project.Project attribute)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_tables/index.html#tbmtools.core.transit_tables.network_modes">network_modes (in module tbmtools.core.transit_tables)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/core/transit_feed/index.html#tbmtools.core.transit_feed.nictd_cleaner">nictd_cleaner() (in module tbmtools.core.transit_feed)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/config/index.html#tbmtools.core.config.Config.nictd_feed">nictd_feed (tbmtools.core.config.Config attribute)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_tables/index.html#tbmtools.core.transit_tables.nictd_route_id_codes">nictd_route_id_codes (in module tbmtools.core.transit_tables)</a>
+</li>
   </ul></td>
 </tr></table>
 
 <h2 id="P">P</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="tbmtools.html#tbmtools.data_package.pack_data">pack_data() (in module tbmtools.data_package)</a>
+      <li><a href="autoapi/tbmtools/core/transit_feed/index.html#tbmtools.core.transit_feed.pace_cleaner">pace_cleaner() (in module tbmtools.core.transit_feed)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/config/index.html#tbmtools.core.config.Config.pace_feed">pace_feed (tbmtools.core.config.Config attribute)</a>
+</li>
+      <li><a href="autoapi/tbmtools/data_package/index.html#tbmtools.data_package.pack_data">pack_data() (in module tbmtools.data_package)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/extract_rail_network/index.html#tbmtools.core.extract_rail_network.parse_args">parse_args() (in module tbmtools.core.extract_rail_network)</a>
+
+      <ul>
+        <li><a href="autoapi/tbmtools/core/verify_transit_network/index.html#tbmtools.core.verify_transit_network.parse_args">(in module tbmtools.core.verify_transit_network)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/core/extract_rail_network/index.html#tbmtools.core.extract_rail_network.parse_tuple_of_tuples">parse_tuple_of_tuples() (in module tbmtools.core.extract_rail_network)</a>
+</li>
+      <li><a href="autoapi/tbmtools/project/index.html#tbmtools.project.Project">Project (class in tbmtools.project)</a>
+</li>
+      <li><a href="autoapi/tbmtools/project/index.html#tbmtools.project.project">project (in module tbmtools.project)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -487,11 +852,41 @@ window.runMermaid = runMermaid;</script>
 <h2 id="R">R</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="tbmtools.html#tbmtools.data_package.render_data_user_guide">render_data_user_guide() (in module tbmtools.data_package)</a>
+      <li><a href="autoapi/tbmtools/core/transit_tables/index.html#tbmtools.core.transit_tables.rail_line_table_schema">rail_line_table_schema (in module tbmtools.core.transit_tables)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_tables/index.html#tbmtools.core.transit_tables.rail_segment_table_schema">rail_segment_table_schema (in module tbmtools.core.transit_tables)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_tables/index.html#tbmtools.core.transit_tables.recode_transit_line_ids">recode_transit_line_ids() (in module tbmtools.core.transit_tables)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="tbmtools.html#tbmtools.data_package.run_pack_data">run_pack_data() (in module tbmtools.data_package)</a>
+      <li><a href="autoapi/tbmtools/commands/update_transit/index.html#tbmtools.commands.update_transit.register">register() (in module tbmtools.commands.update_transit)</a>
+</li>
+      <li><a href="autoapi/tbmtools/data_package/index.html#tbmtools.data_package.render_data_user_guide">render_data_user_guide() (in module tbmtools.data_package)</a>
+</li>
+      <li><a href="autoapi/tbmtools/commands/update_transit/index.html#tbmtools.commands.update_transit.run">run() (in module tbmtools.commands.update_transit)</a>
+</li>
+      <li><a href="autoapi/tbmtools/data_package/index.html#tbmtools.data_package.run_pack_data">run_pack_data() (in module tbmtools.data_package)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="S">S</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/core/config/index.html#tbmtools.core.config.Config.seasonal_cta">seasonal_cta (tbmtools.core.config.Config attribute)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/config/index.html#tbmtools.core.config.Config.seasonal_pace">seasonal_pace (tbmtools.core.config.Config attribute)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/verification/index.html#tbmtools.core.verification.select_feed_route">select_feed_route() (in module tbmtools.core.verification)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/core/verification/index.html#tbmtools.core.verification.select_network_lines">select_network_lines() (in module tbmtools.core.verification)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/verification/index.html#tbmtools.core.verification.select_network_segments">select_network_segments() (in module tbmtools.core.verification)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/verification/index.html#tbmtools.core.verification.sql_text">sql_text() (in module tbmtools.core.verification)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -500,12 +895,218 @@ window.runMermaid = runMermaid;</script>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li>
+    tbmtools
+
+      <ul>
+        <li><a href="autoapi/tbmtools/index.html#module-tbmtools">module</a>
+</li>
+      </ul></li>
+      <li>
+    tbmtools.cli
+
+      <ul>
+        <li><a href="autoapi/tbmtools/cli/index.html#module-tbmtools.cli">module</a>
+</li>
+      </ul></li>
+      <li>
+    tbmtools.commands
+
+      <ul>
+        <li><a href="autoapi/tbmtools/commands/index.html#module-tbmtools.commands">module</a>
+</li>
+      </ul></li>
+      <li>
+    tbmtools.commands.update_transit
+
+      <ul>
+        <li><a href="autoapi/tbmtools/commands/update_transit/index.html#module-tbmtools.commands.update_transit">module</a>
+</li>
+      </ul></li>
+      <li>
+    tbmtools.core
+
+      <ul>
+        <li><a href="autoapi/tbmtools/core/index.html#module-tbmtools.core">module</a>
+</li>
+      </ul></li>
+      <li>
+    tbmtools.core.config
+
+      <ul>
+        <li><a href="autoapi/tbmtools/core/config/index.html#module-tbmtools.core.config">module</a>
+</li>
+      </ul></li>
+      <li>
+    tbmtools.core.extract_rail_network
+
+      <ul>
+        <li><a href="autoapi/tbmtools/core/extract_rail_network/index.html#module-tbmtools.core.extract_rail_network">module</a>
+</li>
+      </ul></li>
+      <li>
+    tbmtools.core.gtfs_scenario
+
+      <ul>
+        <li><a href="autoapi/tbmtools/core/gtfs_scenario/index.html#module-tbmtools.core.gtfs_scenario">module</a>
+</li>
+      </ul></li>
+      <li>
+    tbmtools.core.transit_feed
+
+      <ul>
+        <li><a href="autoapi/tbmtools/core/transit_feed/index.html#module-tbmtools.core.transit_feed">module</a>
+</li>
+      </ul></li>
+      <li>
+    tbmtools.core.transit_tables
+
+      <ul>
+        <li><a href="autoapi/tbmtools/core/transit_tables/index.html#module-tbmtools.core.transit_tables">module</a>
+</li>
+      </ul></li>
+      <li>
+    tbmtools.core.verification
+
+      <ul>
+        <li><a href="autoapi/tbmtools/core/verification/index.html#module-tbmtools.core.verification">module</a>
+</li>
+      </ul></li>
+      <li>
+    tbmtools.core.verify_transit_network
+
+      <ul>
+        <li><a href="autoapi/tbmtools/core/verify_transit_network/index.html#module-tbmtools.core.verify_transit_network">module</a>
+</li>
+      </ul></li>
+      <li>
+    tbmtools.data
+
+      <ul>
+        <li><a href="autoapi/tbmtools/data/index.html#module-tbmtools.data">module</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
     tbmtools.data_package
 
       <ul>
-        <li><a href="tbmtools.html#module-tbmtools.data_package">module</a>
+        <li><a href="autoapi/tbmtools/data_package/index.html#module-tbmtools.data_package">module</a>
 </li>
       </ul></li>
+      <li>
+    tbmtools.matrix
+
+      <ul>
+        <li><a href="autoapi/tbmtools/matrix/index.html#module-tbmtools.matrix">module</a>
+</li>
+      </ul></li>
+      <li>
+    tbmtools.matrix.person_trip
+
+      <ul>
+        <li><a href="autoapi/tbmtools/matrix/person_trip/index.html#module-tbmtools.matrix.person_trip">module</a>
+</li>
+      </ul></li>
+      <li>
+    tbmtools.matrix.skim
+
+      <ul>
+        <li><a href="autoapi/tbmtools/matrix/skim/index.html#module-tbmtools.matrix.skim">module</a>
+</li>
+      </ul></li>
+      <li>
+    tbmtools.matrix.vehicle_trip
+
+      <ul>
+        <li><a href="autoapi/tbmtools/matrix/vehicle_trip/index.html#module-tbmtools.matrix.vehicle_trip">module</a>
+</li>
+      </ul></li>
+      <li>
+    tbmtools.network
+
+      <ul>
+        <li><a href="autoapi/tbmtools/network/index.html#module-tbmtools.network">module</a>
+</li>
+      </ul></li>
+      <li>
+    tbmtools.network.highway
+
+      <ul>
+        <li><a href="autoapi/tbmtools/network/highway/index.html#module-tbmtools.network.highway">module</a>
+</li>
+      </ul></li>
+      <li>
+    tbmtools.network.transit
+
+      <ul>
+        <li><a href="autoapi/tbmtools/network/transit/index.html#module-tbmtools.network.transit">module</a>
+</li>
+      </ul></li>
+      <li>
+    tbmtools.project
+
+      <ul>
+        <li><a href="autoapi/tbmtools/project/index.html#module-tbmtools.project">module</a>
+</li>
+      </ul></li>
+      <li>
+    tbmtools.utils
+
+      <ul>
+        <li><a href="autoapi/tbmtools/utils/index.html#module-tbmtools.utils">module</a>
+</li>
+      </ul></li>
+      <li><a href="autoapi/tbmtools/core/transit_tables/index.html#tbmtools.core.transit_tables.transfer_segment_data">transfer_segment_data() (in module tbmtools.core.transit_tables)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_tables/index.html#tbmtools.core.transit_tables.transform_network">transform_network() (in module tbmtools.core.transit_tables)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/config/index.html#tbmtools.core.config.Config.transit_modes">transit_modes (tbmtools.core.config.Config attribute)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_tables/index.html#tbmtools.core.transit_tables.transit_periods">transit_periods (in module tbmtools.core.transit_tables)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/transit_tables/index.html#tbmtools.core.transit_tables.transit_tod_hours">transit_tod_hours (in module tbmtools.core.transit_tables)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/config/index.html#tbmtools.core.config.Config.transit_vehicles">transit_vehicles (tbmtools.core.config.Config attribute)</a>
+</li>
+      <li><a href="autoapi/tbmtools/project/index.html#tbmtools.project.Project.turn_transaction">turn_transaction (tbmtools.project.Project attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="V">V</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/project/index.html#tbmtools.project.Project.vehicle_transaction">vehicle_transaction (tbmtools.project.Project attribute)</a>
+</li>
+      <li><a href="autoapi/tbmtools/utils/index.html#tbmtools.utils.verify_env">verify_env() (in module tbmtools.utils)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/utils/index.html#tbmtools.utils.verify_proenv">verify_proenv() (in module tbmtools.utils)</a>
+</li>
+      <li><a href="autoapi/tbmtools/core/verification/index.html#tbmtools.core.verification.verify_transit_lines">verify_transit_lines() (in module tbmtools.core.verification)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="W">W</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/core/extract_rail_network/index.html#tbmtools.core.extract_rail_network.write_transaction_file">write_transaction_file() (in module tbmtools.core.extract_rail_network)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/core/verify_transit_network/index.html#tbmtools.core.verify_transit_network.write_verification_report">write_verification_report() (in module tbmtools.core.verify_transit_network)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Y">Y</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autoapi/tbmtools/core/config/index.html#tbmtools.core.config.Config.year">year (tbmtools.core.config.Config attribute)</a>
+</li>
   </ul></td>
 </tr></table>
 
@@ -518,7 +1119,7 @@ window.runMermaid = runMermaid;</script>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, CMAP.</p>
+    <p>&#169; Copyright 2026, CMAP.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

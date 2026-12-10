@@ -1,0 +1,147 @@
+tbmtools.core.config
+====================
+
+.. py:module:: tbmtools.core.config
+
+.. autoapi-nested-parse::
+
+   Load and provide transit-network update configuration.
+
+   The module reads ``Scripts/update_transit.toml`` from the active
+   ``tbmtools`` project directory and constructs immutable configuration
+   values for feed paths, base-network assets, calibration rules, and model
+   parameters.
+
+
+
+
+
+
+
+Module Contents
+---------------
+
+.. py:class:: Config
+
+   Update-transit configuration loaded from a TOML settings file.
+
+
+   .. py:attribute:: cta_feed
+      :type:  pathlib.Path
+
+      Path to the CTA GTFS feed archive.
+
+
+   .. py:attribute:: metra_feed
+      :type:  pathlib.Path
+
+      Path to the Metra GTFS feed archive.
+
+
+   .. py:attribute:: pace_feed
+      :type:  pathlib.Path
+
+      Path to the Pace GTFS feed archive.
+
+
+   .. py:attribute:: nictd_feed
+      :type:  pathlib.Path
+
+      Path to the NICTD GTFS feed archive.
+
+
+   .. py:attribute:: date
+      :type:  str
+
+      Base date used to interpret the transit feeds.
+
+
+   .. py:attribute:: year
+      :type:  int
+
+      Base-network model year.
+
+
+   .. py:attribute:: mrn
+      :type:  pathlib.Path
+
+      Path to the model rail network data.
+
+
+   .. py:attribute:: highway_nodes
+      :type:  pathlib.Path
+
+      Path to the highway-node transaction file.
+
+
+   .. py:attribute:: highway_links
+      :type:  pathlib.Path
+
+      Path to the highway-link transaction file.
+
+
+   .. py:attribute:: transit_modes
+      :type:  pathlib.Path
+
+      Path to the transit-mode transaction file.
+
+
+   .. py:attribute:: transit_vehicles
+      :type:  pathlib.Path
+
+      Path to the transit-vehicle transaction file.
+
+
+   .. py:attribute:: link_shape
+      :type:  pathlib.Path
+
+      Path to the link-shape transaction file.
+
+
+   .. py:attribute:: missing_rail_links
+      :type:  tuple[tuple[int, int], ...]
+
+      Node pairs for rail links missing from the base network.
+
+
+   .. py:attribute:: seasonal_cta
+      :type:  tuple[str | int, ...]
+
+      CTA seasonal route identifiers.
+
+
+   .. py:attribute:: seasonal_pace
+      :type:  tuple[str | int, ...]
+
+      Pace seasonal route identifiers.
+
+
+   .. py:attribute:: express_cta
+      :type:  tuple[str | int, ...]
+
+      CTA express route identifiers.
+
+
+   .. py:attribute:: express_pace
+      :type:  tuple[str | int, ...]
+
+      Pace express route identifiers.
+
+
+   .. py:method:: load_from_toml(proj_dir: pathlib.Path) -> Self
+      :classmethod:
+
+
+      Load and construct configuration settings from a TOML file.
+
+      :param proj_dir: Project directory containing the
+                       ``Scripts/update_transit.toml`` file.
+
+      :rtype: A configuration instance populated from the TOML settings.
+
+
+
+.. py:data:: config
+
+   Default :class:`Config` instance for the active project directory.
+

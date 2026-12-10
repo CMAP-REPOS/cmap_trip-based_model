@@ -1,0 +1,318 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tbmtools.core.transit_tables &mdash; CMAP Trip-Based Travel Demand Model 26.4.22 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=08cf57ab"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="tbmtools.core.verification" href="../verification/index.html" />
+    <link rel="prev" title="tbmtools.core.transit_feed" href="../transit_feed/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            CMAP Trip-Based Travel Demand Model
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Common tasks</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../pack.html">Packaging model data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../update.html">Updating transit networks</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Package reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">tbmtools</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../cli/index.html">tbmtools.cli</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../commands/index.html">tbmtools.commands</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../index.html">tbmtools.core</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="../index.html#submodules">Submodules</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../data/index.html">tbmtools.data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../data_package/index.html">tbmtools.data_package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../matrix/index.html">tbmtools.matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../network/index.html">tbmtools.network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../project/index.html">tbmtools.project</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../utils/index.html">tbmtools.utils</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">CMAP Trip-Based Travel Demand Model</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">tbmtools</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">tbmtools.core</a></li>
+      <li class="breadcrumb-item active">tbmtools.core.transit_tables</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/autoapi/tbmtools/core/transit_tables/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-tbmtools.core.transit_tables">
+<span id="tbmtools-core-transit-tables"></span><h1>tbmtools.core.transit_tables<a class="headerlink" href="#module-tbmtools.core.transit_tables" title="Link to this heading"></a></h1>
+<p>Transform GTFS transit scenarios and export Emme transit data tables.</p>
+<p>The module recodes route IDs, transfers stop and fare attributes,
+calculates time-of-day values, transforms transit networks, and exports
+itineraries and tabular network data.</p>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="tbmtools.core.transit_tables.logger">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_tables.</span></span><span class="sig-name descname"><span class="pre">logger</span></span><a class="headerlink" href="#tbmtools.core.transit_tables.logger" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="tbmtools.core.transit_tables.cta_rail_route_id_codes">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_tables.</span></span><span class="sig-name descname"><span class="pre">cta_rail_route_id_codes</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[('Blue',</span> <span class="pre">'bl'),</span> <span class="pre">('Brn',</span> <span class="pre">'br'),</span> <span class="pre">('Org',</span> <span class="pre">'or'),</span> <span class="pre">('Pink',</span> <span class="pre">'pk'),</span> <span class="pre">('P',</span> <span class="pre">'pr'),</span> <span class="pre">('Red',</span> <span class="pre">'rd'),</span> <span class="pre">('Y',</span> <span class="pre">'ye')]</span></span><a class="headerlink" href="#tbmtools.core.transit_tables.cta_rail_route_id_codes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="tbmtools.core.transit_tables.metra_route_id_codes">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_tables.</span></span><span class="sig-name descname"><span class="pre">metra_route_id_codes</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[('BNSF',</span> <span class="pre">'bn'),</span> <span class="pre">('HC',</span> <span class="pre">'hc'),</span> <span class="pre">('MD-N',</span> <span class="pre">'mn'),</span> <span class="pre">('MD-W',</span> <span class="pre">'mw'),</span> <span class="pre">('ME',</span> <span class="pre">'me'),</span> <span class="pre">('NCS',</span> <span class="pre">'nc'),...</span></span><a class="headerlink" href="#tbmtools.core.transit_tables.metra_route_id_codes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="tbmtools.core.transit_tables.nictd_route_id_codes">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_tables.</span></span><span class="sig-name descname"><span class="pre">nictd_route_id_codes</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[('so_shore',</span> <span class="pre">'ss'),</span> <span class="pre">('Lakeshore',</span> <span class="pre">'ss'),</span> <span class="pre">('mo_co',</span> <span class="pre">'mc'),</span> <span class="pre">('Monon',</span> <span class="pre">'mc')]</span></span><a class="headerlink" href="#tbmtools.core.transit_tables.nictd_route_id_codes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="tbmtools.core.transit_tables.transit_tod_hours">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_tables.</span></span><span class="sig-name descname"><span class="pre">transit_tod_hours</span></span><a class="headerlink" href="#tbmtools.core.transit_tables.transit_tod_hours" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="tbmtools.core.transit_tables.network_modes">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_tables.</span></span><span class="sig-name descname"><span class="pre">network_modes</span></span><a class="headerlink" href="#tbmtools.core.transit_tables.network_modes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="tbmtools.core.transit_tables.transit_periods">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_tables.</span></span><span class="sig-name descname"><span class="pre">transit_periods</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['nt',</span> <span class="pre">'am',</span> <span class="pre">'md',</span> <span class="pre">'pm']</span></span><a class="headerlink" href="#tbmtools.core.transit_tables.transit_periods" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="tbmtools.core.transit_tables.bus_line_table_schema">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_tables.</span></span><span class="sig-name descname"><span class="pre">bus_line_table_schema</span></span><a class="headerlink" href="#tbmtools.core.transit_tables.bus_line_table_schema" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="tbmtools.core.transit_tables.bus_segment_table_schema">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_tables.</span></span><span class="sig-name descname"><span class="pre">bus_segment_table_schema</span></span><a class="headerlink" href="#tbmtools.core.transit_tables.bus_segment_table_schema" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="tbmtools.core.transit_tables.rail_line_table_schema">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_tables.</span></span><span class="sig-name descname"><span class="pre">rail_line_table_schema</span></span><a class="headerlink" href="#tbmtools.core.transit_tables.rail_line_table_schema" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="tbmtools.core.transit_tables.rail_segment_table_schema">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_tables.</span></span><span class="sig-name descname"><span class="pre">rail_segment_table_schema</span></span><a class="headerlink" href="#tbmtools.core.transit_tables.rail_segment_table_schema" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.transit_tables.recode_transit_line_ids">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_tables.</span></span><span class="sig-name descname"><span class="pre">recode_transit_line_ids</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scenario</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#tbmtools.core.transit_tables.recode_transit_line_ids" title="Link to this definition"></a></dt>
+<dd><p>Recode transit-line IDs using mode and route identifiers.</p>
+<p>Rail IDs include a configured route code; other IDs are based on the
+lower-case mode ID. Numeric suffixes are assigned per generated
+prefix, beginning at 400 for rail and 50000 for other modes.
+Publishes the modified network to the scenario.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>scenario</strong> – Scenario containing the transit lines to recode.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.transit_tables.transfer_segment_data">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_tables.</span></span><span class="sig-name descname"><span class="pre">transfer_segment_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transformed_gtfs_scenario</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#tbmtools.core.transit_tables.transfer_segment_data" title="Link to this definition"></a></dt>
+<dd><p>Transfer stop times and service times to segment fields.</p>
+<p>Creates <code class="docutils literal notranslate"><span class="pre">&#64;stop_arrival</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;stop_departure</span></code> and copies the
+corresponding values from <code class="docutils literal notranslate"><span class="pre">us1</span></code> and <code class="docutils literal notranslate"><span class="pre">us2</span></code>. Copies <code class="docutils literal notranslate"><span class="pre">us3</span></code> to
+<code class="docutils literal notranslate"><span class="pre">&#64;stop_time</span></code> and to <code class="docutils literal notranslate"><span class="pre">us1</span></code> for all transit segments.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>transformed_gtfs_scenario</strong> – Transformed scenario whose transit-segment data will be updated.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.transit_tables.compute_transit_line_tod">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_tables.</span></span><span class="sig-name descname"><span class="pre">compute_transit_line_tod</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scenario</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#tbmtools.core.transit_tables.compute_transit_line_tod" title="Link to this definition"></a></dt>
+<dd><p>Assign each transit line a time-of-day code.</p>
+<p>Creates <code class="docutils literal notranslate"><span class="pre">&#64;stop_departure_hour</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;transit_tod</span></code> attributes,
+assigns each segment’s departure hour, and sets each line’s
+time-of-day code to the statistical mode of its segment periods.
+Period-to-hour mappings are defined by <code class="docutils literal notranslate"><span class="pre">transit_tod_hours</span></code>.
+Publishes the modified network.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>scenario</strong> – Scenario containing transit lines and segment stop-departure
+times.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.transit_tables.compute_metra_segment_fares">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_tables.</span></span><span class="sig-name descname"><span class="pre">compute_metra_segment_fares</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scenario</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gdb</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#tbmtools.core.transit_tables.compute_metra_segment_fares" title="Link to this definition"></a></dt>
+<dd><p>Calculate and assign fares for Metra transit segments.</p>
+<p>Reads station-to-fare-zone assignments from the <code class="docutils literal notranslate"><span class="pre">station_zone</span></code>
+layer and monthly fares from the <code class="docutils literal notranslate"><span class="pre">zone_fare</span></code> layer in <code class="docutils literal notranslate"><span class="pre">gdb</span></code>. For
+Metra lines other than SSL services, assigns a fare when a segment
+crosses fare zones. Publishes the modified network.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>scenario</strong> – Scenario containing Metra transit lines and segments.</p></li>
+<li><p><strong>gdb</strong> – Geodatabase containing the <code class="docutils literal notranslate"><span class="pre">station_zone</span></code> and <code class="docutils literal notranslate"><span class="pre">zone_fare</span></code>
+layers.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.transit_tables.transform_network">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_tables.</span></span><span class="sig-name descname"><span class="pre">transform_network</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transformed_gtfs_scenario</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trip_aggregation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#tbmtools.core.transit_tables.transform_network" title="Link to this definition"></a></dt>
+<dd><p>Transform the copied GTFS network for itinerary and table export.</p>
+<p>Recodes transit-line IDs, transfers segment data, and either
+combines night headways for trip-aggregated service or computes line
+time-of-day codes. It also assigns Metra segment fares, copies zone
+fares to <code class="docutils literal notranslate"><span class="pre">us2</span></code>, and sets line layover and segment dwell times.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>transformed_gtfs_scenario</strong> – Scenario to transform.</p></li>
+<li><p><strong>trip_aggregation</strong> – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, calculate a combined night headway; otherwise,
+calculate a time-of-day code for each transit line.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.transit_tables.export_itineraries">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_tables.</span></span><span class="sig-name descname"><span class="pre">export_itineraries</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transit_networks</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trip_aggregation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transformed_gtfs_scenario</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#tbmtools.core.transit_tables.export_itineraries" title="Link to this definition"></a></dt>
+<dd><p>Export transit-line itineraries for each network and time period.</p>
+<p>Uses the mode groups in <code class="docutils literal notranslate"><span class="pre">network_modes</span></code> and exports one
+itinerary file per network and period. For trip-aggregated service,
+the period headway attribute is copied to <code class="docutils literal notranslate"><span class="pre">hdw</span></code> before export;
+otherwise, lines are selected by their <code class="docutils literal notranslate"><span class="pre">&#64;transit_tod</span></code> value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>transit_networks</strong> – Network names, such as <code class="docutils literal notranslate"><span class="pre">&quot;bus&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;rail&quot;</span></code>.</p></li>
+<li><p><strong>trip_aggregation</strong> – Whether to select and export lines using aggregated headways.</p></li>
+<li><p><strong>transformed_gtfs_scenario</strong> – Scenario containing the transformed transit network.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.core.transit_tables.export_data_tables">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.core.transit_tables.</span></span><span class="sig-name descname"><span class="pre">export_data_tables</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transformed_gtfs_scenario</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transit_network</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#tbmtools.core.transit_tables.export_data_tables" title="Link to this definition"></a></dt>
+<dd><p>Export the current transit-line and segment tables to CSV.</p>
+<p>Sets the transformed scenario as the primary scenario, configures a
+network table using the bus or rail schema, and exports line and
+segment data to separate CSV files in the project output directory.
+Integer fields are assigned integer data types before export.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>transformed_gtfs_scenario</strong> – Scenario from which the transit tables are exported.</p></li>
+<li><p><strong>transit_network</strong> – Network schema to export; must be a key in the bus/rail table
+specification (<code class="docutils literal notranslate"><span class="pre">&quot;bus&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;rail&quot;</span></code>).</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../transit_feed/index.html" class="btn btn-neutral float-left" title="tbmtools.core.transit_feed" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../verification/index.html" class="btn btn-neutral float-right" title="tbmtools.core.verification" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, CMAP.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

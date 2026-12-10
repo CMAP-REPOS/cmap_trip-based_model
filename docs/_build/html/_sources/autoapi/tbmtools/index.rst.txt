@@ -1,0 +1,28 @@
+tbmtools
+========
+
+.. py:module:: tbmtools
+
+.. autoapi-nested-parse::
+
+   Tools for executing common trip-based model tasks.
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /autoapi/tbmtools/cli/index
+   /autoapi/tbmtools/commands/index
+   /autoapi/tbmtools/core/index
+   /autoapi/tbmtools/data/index
+   /autoapi/tbmtools/data_package/index
+   /autoapi/tbmtools/matrix/index
+   /autoapi/tbmtools/network/index
+   /autoapi/tbmtools/project/index
+   /autoapi/tbmtools/utils/index
+
+

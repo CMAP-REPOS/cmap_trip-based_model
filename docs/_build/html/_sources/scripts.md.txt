@@ -1,7 +1,0 @@
-# tbmtools.data_package.py
-
-```{eval-rst}
-.. automodule:: tbmtools.data_package
-   :members:
-   :undoc-members:
-```

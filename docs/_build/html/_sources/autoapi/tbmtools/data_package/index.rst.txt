@@ -1,0 +1,120 @@
+tbmtools.data_package
+=====================
+
+.. py:module:: tbmtools.data_package
+
+.. autoapi-nested-parse::
+
+   Package model output data products for distribution.
+
+   This module exports model data from Emme projects, assembles package
+   directories, and renders documentation for the packaged results.
+
+
+
+
+
+Module Contents
+---------------
+
+.. py:function:: compress_data(data_dirs, out_dir, config, tag)
+
+   Compress exported data directories into ZIP archives.
+
+   :param data_dirs: Mapping of data product names to directories that should be compressed.
+   :type data_dirs: dict
+   :param out_dir: Directory where the ZIP archives will be written.
+   :type out_dir: pathlib.Path
+   :param config: Configuration mapping containing the ``compressed`` section that
+                  defines the output archive names.
+   :type config: dict
+   :param tag: Tag appended to each archive filename.
+   :type tag: str
+
+   :rtype: None
+
+
+.. py:function:: copy_data(src_dir, target_dir, config, tag, data_paths)
+
+   Copy packaged data files into the output directory.
+
+   :param src_dir: Source project directory containing the TG results data.
+   :type src_dir: pathlib.Path
+   :param target_dir: Destination directory for the packaged data files.
+   :type target_dir: pathlib.Path
+   :param config: Configuration mapping used to name the copied TG results file.
+   :type config: dict
+   :param tag: Tag appended to the copied TG results filename.
+   :type tag: str
+   :param data_paths: Mapping of exported artifact names to their paths, including the trip
+                      roster.
+   :type data_paths: dict
+
+   :rtype: None
+
+   :raises FileNotFoundError: If more than one TG results file is found in the source directory.
+
+
+.. py:function:: export_data(proj_dir, out_dir, tag, config, modeller)
+
+   Export model data products into a staging directory.
+
+   :param proj_dir: Project directory containing the Emme model files and supporting data.
+   :type proj_dir: pathlib.Path
+   :param out_dir: Directory where exported data products will be written.
+   :type out_dir: pathlib.Path
+   :param tag: Tag used to distinguish packaged output files.
+   :type tag: str
+   :param config: Configuration mapping with scenario and output naming settings.
+   :type config: dict
+   :param modeller: Modeller instance used to access Emme tools for exporting data.
+   :type modeller: inro.modeller.Modeller
+
+   :returns: Mapping of exported data product names to their output paths.
+   :rtype: dict
+
+
+.. py:function:: pack_data(proj_file, out_dir, config_file=Path(__file__).parent.joinpath('config.yaml'), templates=Path(__file__).parent.joinpath('templates'))
+
+   Package model data products into a compressed archive.
+
+   :param proj_file: Path to the Emme project file to package.
+   :type proj_file: pathlib.Path
+   :param out_dir: Root output directory where the packaged data will be written.
+   :type out_dir: pathlib.Path
+   :param config_file: Path to the YAML configuration file used to define packaging settings.
+   :type config_file: pathlib.Path, optional
+   :param templates: Directory containing the markdown and HTML templates used to render the
+                     data user guide.
+   :type templates: pathlib.Path, optional
+
+   :returns: Path to the generated ZIP archive for the packaged data.
+   :rtype: pathlib.Path
+
+
+.. py:function:: render_data_user_guide(templates, out_dir, context)
+
+   Render an HTML data user guide from Markdown and HTML templates.
+
+   :param templates: Directory containing the template files used to build the guide.
+   :type templates: pathlib.Path
+   :param out_dir: Directory where the generated Markdown and HTML files will be written.
+   :type out_dir: pathlib.Path
+   :param context: Mapping of configuration keys to values used to render the templates.
+   :type context: dict
+
+   :returns: Path to the rendered HTML data user guide file.
+   :rtype: pathlib.Path
+
+
+.. py:function:: run_pack_data(args)
+
+   Package data for one or more Emme projects from CLI arguments.
+
+   :param args: Parsed command-line arguments. If ``args.series`` is provided, it should
+                point to a directory containing one or more Emme project files.
+   :type args: argparse.Namespace
+
+   :rtype: None
+
+

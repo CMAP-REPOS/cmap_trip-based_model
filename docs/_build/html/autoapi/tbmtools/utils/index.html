@@ -1,0 +1,327 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tbmtools.utils &mdash; CMAP Trip-Based Travel Demand Model 26.4.22 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=08cf57ab"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="prev" title="tbmtools.project" href="../project/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            CMAP Trip-Based Travel Demand Model
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Common tasks</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../pack.html">Packaging model data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../update.html">Updating transit networks</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Package reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">tbmtools</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../cli/index.html">tbmtools.cli</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../commands/index.html">tbmtools.commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../core/index.html">tbmtools.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../data/index.html">tbmtools.data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../data_package/index.html">tbmtools.data_package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../matrix/index.html">tbmtools.matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../network/index.html">tbmtools.network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../project/index.html">tbmtools.project</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">tbmtools.utils</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#module-contents">Module Contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">CMAP Trip-Based Travel Demand Model</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">tbmtools</a></li>
+      <li class="breadcrumb-item active">tbmtools.utils</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/autoapi/tbmtools/utils/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-tbmtools.utils">
+<span id="tbmtools-utils"></span><h1>tbmtools.utils<a class="headerlink" href="#module-tbmtools.utils" title="Link to this heading"></a></h1>
+<p>Utility functions for trip-based model data tasks.</p>
+<p>The module provides environment setup, Emme network calculations,
+transit matrix processing, file compression, and configuration loading
+helpers.</p>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.utils.calculate_vadt">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.utils.</span></span><span class="sig-name descname"><span class="pre">calculate_vadt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">create_attrib</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">net_calc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scenario</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/tbmtools/utils.html#calculate_vadt"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tbmtools.utils.calculate_vadt" title="Link to this definition"></a></dt>
+<dd><p>Calculate vehicle average daily traffic for a scenario.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>create_attrib</strong> – Modeller tool used to create an extra link attribute.</p></li>
+<li><p><strong>net_calc</strong> – Modeller tool used to perform network calculations.</p></li>
+<li><p><strong>scenario</strong> – Emme scenario containing the network on which VADT is
+calculated.</p></li>
+<li><p><strong>p</strong> – Time-of-day period identifier used in the attribute description.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p>This function updates the scenario network by adding the <code class="docutils literal notranslate"><span class="pre">&#64;vadt</span></code></p></li>
+<li><p><em>extra attribute and computing its values.</em></p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.utils.modify_env">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.utils.</span></span><span class="sig-name descname"><span class="pre">modify_env</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/tbmtools/utils.html#modify_env"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tbmtools.utils.modify_env" title="Link to this definition"></a></dt>
+<dd><p>Return a copy of the environment without <code class="docutils literal notranslate"><span class="pre">PYTHONHOME</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A copy of the process environment suitable for Conda subprocesses.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.utils.clone_proenv">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.utils.</span></span><span class="sig-name descname"><span class="pre">clone_proenv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">clone_prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/tbmtools/utils.html#clone_proenv"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tbmtools.utils.clone_proenv" title="Link to this definition"></a></dt>
+<dd><p>Clone the ArcGIS Pro Conda environment.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>clone_prefix</strong> – Directory in which to create the cloned environment.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.utils.verify_proenv">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.utils.</span></span><span class="sig-name descname"><span class="pre">verify_proenv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">env_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pathlib.Path</span></span></span><a class="reference internal" href="../../../_modules/tbmtools/utils.html#verify_proenv"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tbmtools.utils.verify_proenv" title="Link to this definition"></a></dt>
+<dd><p>Verify a Conda environment and return its Python executable.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>env_name</strong> – Name of the Conda environment.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Path to the environment’s Python executable.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.utils.install_tbmtools">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.utils.</span></span><span class="sig-name descname"><span class="pre">install_tbmtools</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">python_exe</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/tbmtools/utils.html#install_tbmtools"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tbmtools.utils.install_tbmtools" title="Link to this definition"></a></dt>
+<dd><p>Install the tbmtools package in a Python environment.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>python_exe</strong> – Path to the Python executable in the target environment.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.utils.verify_env">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.utils.</span></span><span class="sig-name descname"><span class="pre">verify_env</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">env_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/tbmtools/utils.html#verify_env"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tbmtools.utils.verify_env" title="Link to this definition"></a></dt>
+<dd><p>Ensure the transit-processing environment is ready to use.</p>
+<p>The environment is cloned from ArcGIS Pro if it does not already
+exist, then the <code class="docutils literal notranslate"><span class="pre">tbmtools</span></code> package is installed in it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>env_name</strong> – Name of the Conda environment to verify and prepare.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.utils.conda_env">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.utils.</span></span><span class="sig-name descname"><span class="pre">conda_env</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">env_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cwd</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/tbmtools/utils.html#conda_env"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tbmtools.utils.conda_env" title="Link to this definition"></a></dt>
+<dd><p>Run a command in a named Conda environment.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>env_name</strong> – Name of the Conda environment.</p></li>
+<li><p><strong>command</strong> – Executable command and arguments to run.</p></li>
+<li><p><strong>args</strong> – Optional additional command arguments.</p></li>
+<li><p><strong>cwd</strong> – Optional working directory for the subprocess.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.utils.compress">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.utils.</span></span><span class="sig-name descname"><span class="pre">compress</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out_file_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pathlib.Path</span></span></span><a class="reference internal" href="../../../_modules/tbmtools/utils.html#compress"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tbmtools.utils.compress" title="Link to this definition"></a></dt>
+<dd><p>Compress a file or directory into a ZIP archive.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>out_file_name</strong> – Name of the destination ZIP file.</p></li>
+<li><p><strong>source_path</strong> – Path to the file or directory to compress.</p></li>
+<li><p><strong>out_dir</strong> – Directory where the ZIP file will be written.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Path to the created ZIP archive.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.utils.copy_prods_attrs">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.utils.</span></span><span class="sig-name descname"><span class="pre">copy_prods_attrs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">proj_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pathlib.Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pathlib.Path</span></span></span><a class="reference internal" href="../../../_modules/tbmtools/utils.html#copy_prods_attrs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tbmtools.utils.copy_prods_attrs" title="Link to this definition"></a></dt>
+<dd><p>Copy production and attraction tables into an output directory.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>proj_dir</strong> – Project directory containing the production/attraction table
+files.</p></li>
+<li><p><strong>out_dir</strong> – Directory where the copied tables will be written.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><em>Path to the directory containing the copied production and</em></p></li>
+<li><p><em>attraction tables.</em></p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.utils.flag_disconnected_transit_ods">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.utils.</span></span><span class="sig-name descname"><span class="pre">flag_disconnected_transit_ods</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">skim_matrix_ids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scenario_code</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">modeller</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../../../_modules/tbmtools/utils.html#flag_disconnected_transit_ods"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tbmtools.utils.flag_disconnected_transit_ods" title="Link to this definition"></a></dt>
+<dd><p>Flag transit skim O-D pairs that are not connected by transit.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>skim_matrix_ids</strong> – Dictionary of skim matrix IDs grouped by transit period,
+e.g. {‘peak’: {…}, ‘off-peak’: {…}}. Each group must include
+‘in-vehicle minutes’ and other skim matrix identifiers.</p></li>
+<li><p><strong>scenario_code</strong> – Scenario year code used to select the daily scenario
+(<cite>“{scenario_code}29”</cite>).</p></li>
+<li><p><strong>modeller</strong> – Modeller instance used to construct the matrix calculation tool.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><em>The function updates skim matrices in the specified scenario by</em></p></li>
+<li><p>assigning a flag value of <code class="docutils literal notranslate"><span class="pre">9999</span></code> for disconnected transit O-D</p></li>
+<li><p><em>pairs.</em></p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tbmtools.utils.load_config">
+<span class="sig-prename descclassname"><span class="pre">tbmtools.utils.</span></span><span class="sig-name descname"><span class="pre">load_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">proj_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../_modules/tbmtools/utils.html#load_config"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tbmtools.utils.load_config" title="Link to this definition"></a></dt>
+<dd><p>Load model configuration values from YAML files.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>file</strong> – Path to the YAML configuration file to load.</p></li>
+<li><p><strong>proj_dir</strong> – Path to the Emme project directory containing
+<cite>Database/batch_file.yaml</cite>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><em>Configuration dictionary containing values from</em></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Database/batch_file.yaml</span></code> and the supplied YAML file, with</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scenario_code</span></code> and <code class="docutils literal notranslate"><span class="pre">model_version</span></code> added from the batch file.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../project/index.html" class="btn btn-neutral float-left" title="tbmtools.project" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, CMAP.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

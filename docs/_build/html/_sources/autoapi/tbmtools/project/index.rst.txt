@@ -1,0 +1,169 @@
+tbmtools.project
+================
+
+.. py:module:: tbmtools.project
+
+.. autoapi-nested-parse::
+
+   Utilities for working with Emme projects and Modeller.
+
+
+
+
+
+
+
+
+
+Module Contents
+---------------
+
+.. py:class:: Project
+
+   Represent an Emme project and its Modeller tools.
+
+
+   .. py:attribute:: dir
+      :type:  pathlib.Path
+
+      Path to the Emme project directory. The default is the current
+      working directory.
+
+
+   .. py:attribute:: db_dir
+      :type:  pathlib.Path
+
+      Path to the project's ``Database`` directory.
+
+
+   .. py:attribute:: modeller
+      :type:  Any
+
+      Modeller instance connected to the Emme project.
+
+
+   .. py:attribute:: copy_scenario
+      :type:  Any
+
+      Modeller tool for copying a scenario.
+
+
+   .. py:attribute:: create_extra_attribute
+      :type:  Any
+
+      Modeller tool for creating extra attributes.
+
+
+   .. py:attribute:: network_calculator
+      :type:  Any
+
+      Modeller tool for network calculations.
+
+
+   .. py:attribute:: export_transit_lines
+      :type:  Any
+
+      Modeller tool for exporting transit lines.
+
+
+   .. py:attribute:: mode_transaction
+      :type:  Any
+
+      Modeller tool for applying mode transactions.
+
+
+   .. py:attribute:: base_network_transaction
+      :type:  Any
+
+      Modeller tool for applying base-network transactions.
+
+
+   .. py:attribute:: link_shape_transaction
+      :type:  Any
+
+      Modeller tool for applying link-shape transactions.
+
+
+   .. py:attribute:: turn_transaction
+      :type:  Any
+
+      Modeller tool for applying turn transactions.
+
+
+   .. py:attribute:: vehicle_transaction
+      :type:  Any
+
+      Modeller tool for applying transit-vehicle transactions.
+
+
+   .. py:attribute:: create_network_field
+      :type:  Any
+
+      Modeller tool for creating network fields.
+
+
+   .. py:attribute:: change_database_dimensions
+      :type:  Any
+
+      Modeller tool for changing database dimensions.
+
+
+   .. py:attribute:: export_network_as_shapefile
+      :type:  Any
+
+      Modeller tool for exporting a network as shapefiles.
+
+
+   .. py:attribute:: import_from_gtfs
+      :type:  Any
+
+      Modeller tool for importing GTFS data.
+
+
+   .. py:attribute:: import_schedule_from_gtfs
+      :type:  Any
+
+      Modeller tool for importing a GTFS schedule.
+
+
+   .. py:attribute:: create_scenario
+      :type:  Any
+
+      Modeller tool for creating scenarios.
+
+
+   .. py:method:: init_modeller()
+
+      Initialize Modeller and connect it to the Emme project.
+
+      This method connects to the project directory configured on the
+      instance and stores the resulting Modeller instance in
+      ``modeller``.
+
+
+
+   .. py:method:: init_tools()
+
+      Initialize and cache the project's Modeller tools.
+
+      Each tool is retrieved from ``modeller`` and stored on this
+      instance for use by other package modules.
+
+
+
+.. py:function:: connect(path: str | pathlib.Path) -> Any
+
+   Connect to an Emme project.
+
+   :param path: Path to an Emme project file or project directory. When a
+                directory is provided, the first Emme project file found
+                recursively is used.
+
+   :rtype: A Modeller instance connected to the Emme project.
+
+
+.. py:data:: project
+
+   Default :class:`Project` instance for the current working
+   directory.
+

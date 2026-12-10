@@ -1,0 +1,91 @@
+tbmtools.core.extract_rail_network
+==================================
+
+.. py:module:: tbmtools.core.extract_rail_network
+
+.. autoapi-nested-parse::
+
+   Extract a year-specific rail network and write Emme transaction file.
+
+   The script selects rail links and associated nodes from an MRN
+   geodatabase using ArcGIS, then formats the selected features as an Emme
+   network transaction file. Run it with ``--mrn`` and ``--year`` to
+   specify the source geodatabase and base-network year.
+
+
+
+
+
+Module Contents
+---------------
+
+.. py:function:: filter_mrn(gdb: str | pathlib.Path, year: int, missing_rail_links: tuple[tuple[int, int], ...]) -> tuple[pandas.DataFrame, pandas.DataFrame]
+
+   Select the rail links and nodes for a base-network year.
+
+   Selects links shared with the rail runs, adds configured missing
+   links, and incorporates qualifying completed future links. Links
+   replaced by those future links are removed. Nodes intersecting the
+   resulting links are also selected.
+
+   :param gdb: Path to the MRN geodatabase.
+   :param year: Base-network year. Future links are included when their
+                completion year is no later than this year and their scenario is
+                not ``'9'``.
+   :param missing_rail_links: Rail links that must be included despite not intersecting the
+                              configured rail runs.
+
+   :returns: * *node_df* -- Selected node attributes: ``NODE``, ``POINT_X``, ``POINT_Y``,
+               and ``LABEL``.
+             * *link_df* -- Selected link attributes: ``ANODE``, ``BNODE``, ``MILES``,
+               ``DIRECTIONS``, ``MODES1``, and ``MODES2``.
+
+
+.. py:function:: write_transaction_file(node_df: pandas.DataFrame, link_df: pandas.DataFrame, out_file: pathlib.Path) -> pathlib.Path
+
+   Write Emme base network transaction file from MRN feature data.
+
+   Formats the node and link records as Emme transaction sections. For
+   links with more than one direction, a reverse-direction record is
+   also written. The output directory is created if it does not already
+   exist.
+
+   :param node_df: Node attributes with ``NODE``, ``POINT_X``, ``POINT_Y``, and
+                   ``LABEL`` columns.
+   :param link_df: Link attributes with ``ANODE``, ``BNODE``, ``MILES``,
+                   ``DIRECTIONS``, ``MODES1``, and ``MODES2`` columns.
+   :param out_file: Destination path for the transaction file.
+
+   :rtype: The destination path of the written transaction file.
+
+
+.. py:function:: parse_tuple_of_tuples(val: str) -> tuple[tuple[int, int], ...]
+
+   Parse a tuple of two-integer tuples from an argparse value.
+
+   :param val: Python literal string representing a tuple of tuples.
+
+   :rtype: The parsed tuple of tuples.
+
+   :raises argparse.ArgumentTypeError: If the value is not a valid tuple of tuples.
+
+
+.. py:function:: parse_args(argv: list[str] | None = None) -> argparse.Namespace
+
+   Parse command-line arguments for rail network extraction.
+
+   :param argv: Arguments to parse. If omitted, arguments are read from
+                ``sys.argv``.
+
+   :rtype: Parsed rail network extraction arguments.
+
+
+.. py:function:: main() -> None
+
+   Parse command-line arguments and generate the rail network file.
+
+   Reads the MRN geodatabase path and base-network year from ``--mrn``
+   and ``--year``, respectively. Writes the transaction file to the
+   project's ``output/mrn_<year>.txt`` path.
+
+
