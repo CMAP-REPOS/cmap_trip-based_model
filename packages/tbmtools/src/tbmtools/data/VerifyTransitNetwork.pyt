@@ -1,20 +1,19 @@
 # -*- coding: utf-8 -*-
 
 import sys
+from importlib import resources
 from pathlib import Path
 
 import arcpy
 
-toolbox_dir = Path(__file__).resolve().parent
-tbmtools_src_dir = toolbox_dir.parents[1]
-sys.path.append(str(tbmtools_src_dir))
-from tbmtools.transit import verification
+tbmtools_src_path = Path(__file__).resolve().parents[2]
+sys.path.append(str(tbmtools_src_path))
+from tbmtools.core import verification
 
 
 class Toolbox:
     def __init__(self):
-        """Define the toolbox (the name of the toolbox is the name of the
-        .pyt file)."""
+        """Define the toolbox (the name of the toolbox is the name of the .pyt file)."""
         self.label = "Verify Transit Network Toolbox"
         self.alias = "verify_transit_network_toolbox"
 
@@ -31,10 +30,10 @@ class VerifyRoute:
     def getParameterInfo(self):
         """Define the tool parameters."""
         agency_name = arcpy.Parameter(displayName="Agency Name",
-                                    name="agency_name",
-                                    datatype="GPString",
-                                    parameterType="Required",
-                                    direction="Input")
+                                      name="agency_name",
+                                      datatype="GPString",
+                                      parameterType="Required",
+                                      direction="Input")
         route_id = arcpy.Parameter(displayName="Route ID",
                                    name="route_id",
                                    datatype="GPString",
@@ -50,13 +49,13 @@ class VerifyRoute:
                                    datatype="GPFeatureLayer",
                                    parameterType="Derived",
                                    direction="Output",
-                                   symbology=toolbox_dir.joinpath('NetworkTransitSegments.lyrx'))
+                                   symbology=resources.files("tbmtools.data").joinpath('NetworkTransitSegments.lyrx'))
         route_lyr = arcpy.Parameter(displayName="Transit Route Layer",
                                     name="route_lyr",
                                     datatype="GPFeatureLayer",
                                     parameterType="Derived",
                                     direction="Output",
-                                    symbology=toolbox_dir.joinpath('FeedRoutes.lyrx'))
+                                    symbology=resources.files("tbmtools.data").joinpath('FeedRoutes.lyrx'))
         params = [agency_name, route_id, dist, tseg_lyr, route_lyr]
         return params
 
@@ -66,7 +65,7 @@ class VerifyRoute:
 
     def updateParameters(self, parameters):
         """Modify the values and properties of parameters before internal
-        validation is performed.  This method is called whenever a parameter
+        validation is performed. This method is called whenever a parameter
         has been changed."""
         return
 
