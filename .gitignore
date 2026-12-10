@@ -112,3 +112,4 @@ Database/transit_report_*.txt
 Scripts/share/standard_data/output
 Scripts/update/transit_network/output
 Scripts/update/transit_network/verify_transit_network
+Scripts/update_transit.log
