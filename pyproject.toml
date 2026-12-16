@@ -26,9 +26,9 @@ dev = [
     "myst-parser",
     "ruff>=0.16.3",
     "sphinx",
+    "sphinx_rtd_theme",
     "sphinx-autoapi>=3.9.0",
-    "sphinxcontrib-mermaid",
-    "sphinx_rtd_theme"
+    "sphinxcontrib-mermaid"
 ]
 
 [tool.ruff]
