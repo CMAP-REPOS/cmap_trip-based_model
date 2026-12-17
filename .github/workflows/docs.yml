@@ -2,7 +2,7 @@ name: Build and Deploy Sphinx Docs
 
 on:
   push:
-    branches: ["main", "feature/update-transit-network"]
+    branches: ["main", "develop"]
   workflow_dispatch:
 
 permissions:
